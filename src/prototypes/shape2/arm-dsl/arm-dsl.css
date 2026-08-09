@@ -1,0 +1,94 @@
+/* SHAPE-2 arm dsl: styles keyed only by declared data-* attributes
+   (data-layout, data-spacing, data-ib-dsl-line, data-ib-dsl-field,
+   data-ib-dsl-role); this stylesheet never encodes a band name (no
+   [data-presentation="stacked"] selector anywhere) and never encodes a field
+   name directly, only the small, shared vocabulary
+   InboxCard.presentations.ts and InboxCardDsl.tsx already export. Adding a
+   fourth band that reuses an existing layout/spacing/role combination needs
+   no change here at all (SHAPE-2 S1).
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate): the token is already resolved by the time this stylesheet runs. */
+
+[data-ib-dsl-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-ib-dsl-card][data-spacing="cozy"] {
+  gap: 0.5em;
+}
+
+[data-ib-dsl-card][data-spacing="compact"] {
+  gap: 0.25em;
+}
+
+[data-ib-dsl-line] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+/* "row" layout: a single line rendered edge to edge, metadata fields
+   pinned to their own width, the identifier/preview fields sharing the
+   rest. Used by the full band today; any future band reusing "row" gets
+   this treatment for free. */
+[data-ib-dsl-card][data-layout="row"] {
+  align-items: center;
+  flex-direction: row;
+}
+
+[data-ib-dsl-card][data-layout="row"] [data-ib-dsl-line] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* "stacked" layout: each declared line renders as its own row, stacked
+   vertically. The number of rows comes from how many distinct `line`
+   values the declaration used, not from this stylesheet. */
+[data-ib-dsl-card][data-layout="stacked"] {
+  flex-direction: column;
+}
+
+/* "compact-row" layout: same single-row shape as "row", tighter default
+   spacing (paired with the "compact" spacing token today). Kept as its own
+   layout name rather than reusing "row" so a future band can change one
+   without disturbing the other. */
+[data-ib-dsl-card][data-layout="compact-row"] {
+  align-items: center;
+  flex-direction: row;
+}
+
+[data-ib-dsl-field][data-ib-dsl-role="identifier"] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ib-dsl-field][data-ib-dsl-role="sender"],
+[data-ib-dsl-field][data-ib-dsl-role="preview"],
+[data-ib-dsl-field][data-ib-dsl-role="status"],
+[data-ib-dsl-field][data-ib-dsl-role="timestamp"] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ib-dsl-field][data-ib-dsl-role="preview"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-ib-dsl-field][data-ib-dsl-role="status"],
+[data-ib-dsl-field][data-ib-dsl-role="timestamp"] {
+  flex: 0 0 auto;
+}

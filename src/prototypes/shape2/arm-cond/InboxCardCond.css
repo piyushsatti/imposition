@@ -1,0 +1,71 @@
+/* SHAPE-2 arm-cond: InboxCardCond styling. No @container, no
+   container-type anywhere: this arm's presentation is chosen in JS
+   (InboxCardCond.tsx), this stylesheet only styles whichever DOM shape was
+   already chosen, selected by the plain `data-presentation` attribute.
+   Same visual convention as ../../shape1/arm-b/arm-b.css.
+
+   rem/em only (house rule); no viewport-media rules anywhere here on
+   purpose (check:responsive gate): the token is already resolved by the
+   time this file runs. */
+
+[data-ic-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  gap: 0.25em;
+  min-height: 1.5em;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-ic-row-primary],
+[data-ic-row-secondary] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+[data-ic-subject] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ic-sender],
+[data-ic-preview],
+[data-ic-status],
+[data-ic-timestamp] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ic-preview] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* full (>= 30em, injected token): single row, metadata columns (sender,
+   timestamp, status) alongside subject/preview. */
+[data-ic-card][data-presentation="full"] {
+  align-items: center;
+  flex-direction: row;
+  gap: 1em;
+}
+
+[data-ic-card][data-presentation="full"] [data-ic-row-primary],
+[data-ic-card][data-presentation="full"] [data-ic-row-secondary] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-ic-card][data-presentation="full"] [data-ic-status],
+[data-ic-card][data-presentation="full"] [data-ic-timestamp] {
+  flex: 0 0 auto;
+}
