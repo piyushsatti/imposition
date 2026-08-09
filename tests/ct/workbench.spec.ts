@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { VIEWPORTS } from "./support/viewports";
+import { classify } from "../../src/shell/classify";
+import { resolvePage, type PageDeclaration } from "../../src/resolver";
 
 // Workbench v2 (07-Showcase.md, ladder view). Structural assertions only,
 // same brief as shell.spec.ts's workbench v1 smoke: DOM attributes and
@@ -105,4 +108,152 @@ test.describe("workbench v2: ladder view (07-Showcase.md)", () => {
       );
     }
   });
+});
+
+// Workbench v3 (04-Pages-and-Resolver.md, resolver view). The two page
+// declarations below match src/workbench/ResolverView.tsx's own
+// RESOLVER_PAGES field-for-field, which as of this suite imports the real
+// MAIL_INBOX_DECLARATION (src/apps/mail/MailInboxPage.tsx) and
+// TRACKER_BOARD_PAGE (src/apps/tracker) rather than synthetic fixtures.
+// They cannot be imported here directly: this file runs on the Node side
+// of Playwright's test runner (no vite/CSS pipeline), and both source
+// modules pull in a side-effecting `import "./*.css"` at module scope, so
+// a live import throws a CSS-as-JS parse error before any test runs.
+// What stays live is the actual claim under test: the expected plan is
+// still computed here by calling classify()/resolvePage() directly, never
+// hand-copied into a table (same "import the real function, don't
+// re-derive a table" rule tests/ct/pagehost.spec.ts already follows for
+// the single-page case).
+const ROOT_FONT_SIZE_PX = 16;
+
+const RESOLVER_PAGES: Record<"mail-inbox" | "tracker-board", PageDeclaration> = {
+  "mail-inbox": {
+    page: "mail/inbox",
+    regions: [
+      { role: "list", priority: 1 },
+      { role: "detail", priority: 2 },
+    ],
+    twoPaneIntent: { primary: "list", secondary: "detail" },
+  },
+  "tracker-board": {
+    page: "tracker/board",
+    regions: [
+      { role: "summary", priority: 1 },
+      { role: "board", priority: 2 },
+    ],
+  },
+};
+
+// Same five boundary viewports as tests/ct/support/viewports.ts, in the
+// order ResolverView.tsx's RESOLVER_STAGES renders them.
+const RESOLVER_STAGES: readonly { label: string; widthPx: number; heightPx: number }[] = [
+  { label: "599 x 800", widthPx: VIEWPORTS.w599.width, heightPx: VIEWPORTS.w599.height },
+  { label: "600 x 800", widthPx: VIEWPORTS.w600.width, heightPx: VIEWPORTS.w600.height },
+  { label: "839 x 800", widthPx: VIEWPORTS.w839.width, heightPx: VIEWPORTS.w839.height },
+  { label: "840 x 800", widthPx: VIEWPORTS.w840.width, heightPx: VIEWPORTS.w840.height },
+  {
+    label: "852 x 393",
+    widthPx: VIEWPORTS.landscapePhone.width,
+    heightPx: VIEWPORTS.landscapePhone.height,
+  },
+];
+
+const RESOLVER_VIEW_TAB = '[data-workbench-view-tab][data-view="resolver"]';
+
+test.describe("workbench v3: resolver view (04-Pages-and-Resolver.md)", () => {
+  test("resolver view is reachable from the workbench view nav", async ({ page }) => {
+    await page.goto("/#/workbench");
+
+    await expect(page.locator("[data-resolver-root]")).toHaveCount(0);
+
+    await page.locator(RESOLVER_VIEW_TAB).click();
+
+    await expect(page.locator("[data-workbench-root]")).toHaveAttribute(
+      "data-workbench-view",
+      "resolver",
+    );
+    await expect(page.locator("[data-resolver-root]")).toHaveCount(1);
+    // Switching views unmounts the others, same rule the ladder-view smoke
+    // test already asserts.
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await expect(page.locator("[data-ladder-root]")).toHaveCount(0);
+  });
+
+  test("all five boundary-viewport stages are present", async ({ page }) => {
+    await page.goto("/#/workbench");
+    await page.locator(RESOLVER_VIEW_TAB).click();
+
+    await expect(page.locator("[data-resolver-stage]")).toHaveCount(5);
+    for (const { widthPx, heightPx } of RESOLVER_STAGES) {
+      await expect(
+        page.locator(`[data-resolver-stage][data-width-px="${widthPx}"][data-height-px="${heightPx}"]`),
+      ).toHaveCount(1);
+    }
+  });
+
+  test("page picker offers both real page declarations, mail-inbox selected by default", async ({
+    page,
+  }) => {
+    await page.goto("/#/workbench");
+    await page.locator(RESOLVER_VIEW_TAB).click();
+
+    await expect(page.locator("[data-resolver-page-option]")).toHaveCount(2);
+    await expect(
+      page.locator('[data-resolver-page-option][data-page="mail-inbox"]'),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.locator('[data-resolver-page-option][data-page="tracker-board"]'),
+    ).toHaveAttribute("aria-pressed", "false");
+  });
+
+  for (const pageId of ["mail-inbox", "tracker-board"] as const) {
+    test.describe(`declaration "${pageId}"`, () => {
+      for (const { label, widthPx, heightPx } of RESOLVER_STAGES) {
+        test(`stage ${label}: plan readout matches resolvePage's own output`, async ({
+          page,
+        }) => {
+          const declaration = RESOLVER_PAGES[pageId];
+          const sizeClasses = classify(widthPx, heightPx, ROOT_FONT_SIZE_PX);
+          const expectedPlan = resolvePage(declaration, sizeClasses);
+
+          await page.goto("/#/workbench");
+          await page.locator(RESOLVER_VIEW_TAB).click();
+          if (pageId !== "mail-inbox") {
+            await page.locator(`[data-resolver-page-option][data-page="${pageId}"]`).click();
+          }
+
+          const stage = page.locator(
+            `[data-resolver-stage][data-width-px="${widthPx}"][data-height-px="${heightPx}"]`,
+          );
+
+          await expect(stage.locator("[data-resolver-stage-arrangement]")).toHaveAttribute(
+            "data-arrangement",
+            expectedPlan.arrangement,
+          );
+          await expect(stage.locator("[data-resolver-stage-nav]")).toHaveAttribute(
+            "data-nav",
+            expectedPlan.navPattern,
+          );
+
+          const rows = stage.locator("[data-resolver-plan-row]");
+          await expect(rows).toHaveCount(expectedPlan.regions.length);
+
+          for (const region of expectedPlan.regions) {
+            const row = stage.locator(`[data-resolver-plan-row][data-role="${region.role}"]`);
+            await expect(row).toHaveAttribute("data-visible", String(region.visible));
+            await expect(row).toHaveAttribute("data-order", String(region.order));
+          }
+
+          const expectedVisible = expectedPlan.regions.filter((region) => region.visible);
+          await expect(stage.locator("[data-resolver-sketch-region]")).toHaveCount(
+            expectedVisible.length,
+          );
+          await expect(stage.locator("[data-resolver-sketch]")).toHaveAttribute(
+            "data-arrangement",
+            expectedPlan.arrangement,
+          );
+        });
+      }
+    });
+  }
 });

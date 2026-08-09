@@ -1,23 +1,26 @@
 // Workbench shell (07-Showcase.md). Owns [data-workbench-root] and the view
-// nav; the two views themselves (v1 allocation, v2 ladder) live in
-// AllocationView.tsx / LadderView.tsx. Navigation between views is internal
-// React state, not a hash sub-route: main.tsx's Root() only special-cases
-// the exact "#/workbench" hash, so a "#/workbench/ladder" URL would fall
-// through to the app shell instead (same class of bug the shell nav's own
-// "#workbench" vs "#/workbench" review finding caught, 2026-08-09; see
-// shell/AppShell.tsx's ShellNav comment). Switching views inside the
-// workbench never touches the URL, so that mismatch cannot recur here.
+// nav; the three views themselves (v1 allocation, v2 ladder, v3 resolver)
+// live in AllocationView.tsx / LadderView.tsx / ResolverView.tsx. Navigation
+// between views is internal React state, not a hash sub-route: main.tsx's
+// Root() only special-cases the exact "#/workbench" hash, so a
+// "#/workbench/ladder" URL would fall through to the app shell instead
+// (same class of bug the shell nav's own "#workbench" vs "#/workbench"
+// review finding caught, 2026-08-09; see shell/AppShell.tsx's ShellNav
+// comment). Switching views inside the workbench never touches the URL, so
+// that mismatch cannot recur here.
 
 import { useState, type ReactElement } from "react";
 import AllocationView from "./AllocationView";
 import LadderView from "./LadderView";
+import ResolverView from "./ResolverView";
 import "./workbench.css";
 
-type WorkbenchView = "allocation" | "ladder";
+type WorkbenchView = "allocation" | "ladder" | "resolver";
 
 const WORKBENCH_VIEWS: readonly { id: WorkbenchView; label: string }[] = [
   { id: "allocation", label: "Allocation" },
   { id: "ladder", label: "Ladder" },
+  { id: "resolver", label: "Resolver" },
 ];
 
 function Workbench(): ReactElement {
@@ -40,7 +43,13 @@ function Workbench(): ReactElement {
         ))}
       </nav>
 
-      {view === "allocation" ? <AllocationView /> : <LadderView />}
+      {view === "allocation" ? (
+        <AllocationView />
+      ) : view === "ladder" ? (
+        <LadderView />
+      ) : (
+        <ResolverView />
+      )}
     </div>
   );
 }
