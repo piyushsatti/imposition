@@ -1,0 +1,71 @@
+/* reader/article page chrome only: article prose measure, toc rail
+   layout. No band/presentation logic lives here, this page declares no
+   laddered component (./ReaderPage.tsx's own header comment); no
+   viewport-media rules anywhere (check:responsive gate), rem/em only
+   (house rule). */
+
+[data-reader-article] {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+
+  /* Prose measure: a content-width choice, not a viewport conditional.
+     40em stays the comfortable reading width regardless of how much
+     window space is actually available around it. */
+  max-width: 40em;
+}
+
+[data-reader-article-header] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+[data-reader-article-title] {
+  font-size: 1.75em;
+  margin: 0;
+}
+
+[data-reader-article-byline] {
+  color: #6b6b64;
+  margin: 0;
+}
+
+[data-reader-section] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+[data-reader-section-heading] {
+  font-size: 1.25em;
+  margin: 0;
+}
+
+[data-reader-section-paragraph] {
+  line-height: 1.5;
+  margin: 0;
+}
+
+[data-reader-toc] {
+  border-left: 0.0625em solid #d0d0d0;
+  padding-left: 1em;
+}
+
+[data-reader-toc-list] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-reader-toc-link] {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-reader-toc-link]:hover {
+  text-decoration: underline;
+}

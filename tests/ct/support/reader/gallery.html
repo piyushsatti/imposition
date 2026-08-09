@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>reader gallery (CT-only, not shipped)</title>
+  </head>
+  <body>
+    <!--
+      Test-only mount page for src/apps/reader. A dedicated page rather
+      than a branch on an existing route, since reader/article has no
+      main.tsx route yet (parallel agents own that file, out of scope
+      here): reached directly by tests/ct/apps/reader.spec.ts via
+      page.goto, mirroring tests/ct/support/product-card/gallery.html's
+      mount convention. Never added to a build entry point, this file
+      never ships.
+    -->
+    <div id="root"></div>
+    <script type="module" src="/tests/ct/support/reader/gallery.tsx"></script>
+  </body>
+</html>

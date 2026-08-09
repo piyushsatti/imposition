@@ -1,0 +1,54 @@
+/* shelf/catalog page chrome only: product grid layout, filter rail
+   typography. No band/presentation logic lives here, that is entirely
+   ProductCard's own productCard.css (03-Shape.md "Component obligations");
+   no viewport-media rules anywhere (check:responsive gate), rem/em only
+   (house rule). Grid density falls out of container width via
+   repeat(auto-fill, minmax(...)), never a breakpoint: as many columns as
+   fit at the current width, no fixed column count. */
+
+[data-shelf-product-grid] {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fill, minmax(11em, 1fr));
+}
+
+[data-shelf-filter-rail] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+}
+
+[data-shelf-filter-group] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+[data-shelf-filter-heading] {
+  font-size: 0.9375em;
+  margin: 0;
+}
+
+[data-shelf-filter-options] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-shelf-filter-option] {
+  align-items: center;
+  color: #4a4a44;
+  display: flex;
+  gap: 0.5em;
+}
+
+[data-shelf-filter-checkbox] {
+  border: 0.0625em solid #d0d0d0;
+  border-radius: 0.1875em;
+  display: inline-block;
+  height: 0.875em;
+  width: 0.875em;
+}

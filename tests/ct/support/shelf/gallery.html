@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>shelf/catalog gallery (CT-only, not shipped)</title>
+  </head>
+  <body>
+    <!--
+      Test-only mount page for src/apps/shelf's ShelfPage. A dedicated page
+      (main.tsx has no "#/shelf/catalog" route yet) rather than a hash-route
+      addition, so this page's CT coverage never edits main.tsx, a file a
+      parallel agent building a different app may also be touching. Never
+      added to a build entry point, this file never ships. Mirrors
+      tests/ct/support/product-card/gallery.html's mount convention.
+    -->
+    <div id="root"></div>
+    <script type="module" src="/tests/ct/support/shelf/gallery.tsx"></script>
+  </body>
+</html>

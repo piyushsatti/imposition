@@ -1,0 +1,66 @@
+/* pulse/dashboard page chrome only: KPI grid, chart wrapper, activity list
+   layout. No band/presentation logic lives here, that is entirely
+   StatCard's own statCard.css and ChartPanel's own chartPanel.css
+   (03-Shape.md "Component obligations"); no viewport-media rules anywhere
+   (check:responsive gate), rem/em only (house rule).
+
+   The KPI grid uses repeat(auto-fit, minmax(...em, 1fr)): a definite,
+   content-independent per-card minimum, so the grid itself decides how
+   many cards fit a row from the available width, and each card's own
+   container then shrinks or grows to whatever share it lands on. auto-fit,
+   not auto-fill: when fewer cards exist than tracks would fit, the unused
+   tracks collapse instead of staying reserved and empty, so real cards
+   share the whole row and grow at wide viewports rather than starving
+   behind phantom tracks. StatCard measures that resulting box and picks
+   its own band (useContainerToken); this stylesheet never names a band. */
+
+[data-pulse-kpis] {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
+  width: 100%;
+}
+
+[data-pulse-chart] {
+  display: flex;
+  width: 100%;
+}
+
+[data-pulse-chart] > [data-chart-panel] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-pulse-activity] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+[data-pulse-activity-item] {
+  background: #fafaf8;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375em 0.75em;
+  padding: 0.5em 0.75em;
+}
+
+[data-pulse-activity-field="actor"] {
+  font-weight: 600;
+}
+
+[data-pulse-activity-field="action"] {
+  color: #4a4a44;
+  flex: 1 1 auto;
+}
+
+[data-pulse-activity-field="time"] {
+  color: #6b6b64;
+  flex: 0 0 auto;
+}
