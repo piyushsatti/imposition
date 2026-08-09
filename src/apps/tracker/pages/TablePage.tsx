@@ -13,14 +13,13 @@
 
 import type { ReactElement } from "react";
 import { PageHost, type PageRegionRenderers } from "../../../shell/PageHost";
-import type { PageDeclaration } from "../../../resolver";
 import { TRACKER_ITEMS, TRACKER_STATUS_LABELS } from "../data";
 import "./table.css";
 
-export const TRACKER_TABLE_PAGE: PageDeclaration = {
-  page: "tracker/table",
-  regions: [{ role: "table", priority: 1 }],
-};
+// Declaration data lives in ../declarations.ts (CSS-free), re-exported
+// here so runtime imports of this module keep working unchanged.
+export { TRACKER_TABLE_PAGE } from "../declarations";
+import { TRACKER_TABLE_PAGE } from "../declarations";
 
 function renderTable(): ReactElement {
   return (

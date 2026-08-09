@@ -18,6 +18,7 @@ import {
 } from "react";
 import { InboxCard, SAMPLE_INBOX_CARD } from "../components/inbox-card";
 import { StatCard, SAMPLE_STAT_CARD } from "../components/stat-card";
+import { STANDARD_BANDS, type Band } from "../shape";
 
 // Small, local, hardcoded component list ("workbench v2, hardcoding the
 // two components is fine" per the build task). A future version may read
@@ -38,18 +39,56 @@ const LADDER_COMPONENTS: Record<LadderComponentId, { label: string; render: () =
 
 const LADDER_COMPONENT_IDS: readonly LadderComponentId[] = ["inbox-card", "stat-card"];
 
+// One pixel, expressed in em at the default 16px root font-size: the "just
+// below a boundary" step, so an off-by-one always lives at a boundary,
+// never a midpoint (same convention the identical WIDTH_EM table in
+// tests/ct/components.spec.ts anchors on).
+const BOUNDARY_EPSILON_EM = 0.0625;
+
+// Wide preset beyond the top threshold, expressed as a multiplier so it
+// scales with whatever the top band's minEm happens to be, rather than a
+// second hardcoded width.
+const WIDE_PRESET_MULTIPLIER = 1.5;
+
+// Derives the ladder's preset em widths from a band table instead of
+// hand-mirroring them (memory/workflow_pending_cleanup.md, 2026-08-09
+// entry: this literal used to drift from InboxCard/StatCard's own
+// INBOX_CARD_BANDS / STAT_CARD_BANDS). For each threshold, ascending,
+// emits the boundary just-below it and the boundary exactly at it; between
+// two consecutive thresholds it also emits their mid-band width; after the
+// last (topmost) threshold it emits one wide preset. `bands`' own catch-all
+// entry (the narrowest, minEm 0) is never a boundary to probe, so it is
+// dropped before deriving thresholds.
+function derivePresetWidthsEm(bands: readonly Band[]): readonly number[] {
+  const thresholds = bands
+    .map((band) => band.minEm)
+    .filter((minEm) => minEm > 0)
+    .sort((a, b) => a - b);
+
+  const widths: number[] = [];
+  thresholds.forEach((threshold, index) => {
+    widths.push(threshold - BOUNDARY_EPSILON_EM, threshold);
+    const next = thresholds[index + 1];
+    if (next !== undefined) {
+      widths.push((threshold + next) / 2);
+    }
+  });
+
+  const top = thresholds[thresholds.length - 1];
+  if (top !== undefined) {
+    widths.push(top * WIDE_PRESET_MULTIPLIER);
+  }
+
+  return widths;
+}
+
 // Preset em widths the stage row renders at: one per ladder band (minimal,
-// stacked, full) plus the exact boundary pair either side of the two
-// thresholds both InboxCard and StatCard declare (18em minimal/stacked,
-// 30em stacked/full: src/components/*/*.presentations.ts's
-// INBOX_CARD_BANDS / STAT_CARD_BANDS). Mirrored here as literal values, not
-// imported: same convention Workbench v1's PRESETS uses for viewport
-// boundaries, and the identical WIDTH_EM table tests/ct/components.spec.ts
-// already anchors on (belowStacked/atStacked/midStacked/belowFull/atFull,
-// plus one deep in "full"). The "just below" entries step back 0.0625em (1px
-// at the default 16px root font-size), an off-by-one lives at a boundary,
-// never a midpoint.
-const LADDER_PRESET_WIDTHS_EM: readonly number[] = [17.9375, 18, 24, 29.9375, 30, 45];
+// stacked, full) plus the exact boundary pair either side of every
+// threshold, derived from src/shape's shared STANDARD_BANDS (the same
+// table InboxCard.presentations.ts / StatCard.presentations.ts re-export as
+// INBOX_CARD_BANDS / STAT_CARD_BANDS), so this preset list cannot silently
+// desync from the components it stages.
+const LADDER_PRESET_WIDTHS_EM: readonly number[] = derivePresetWidthsEm(STANDARD_BANDS);
 
 // Reads the live token straight off the mounted component's own
 // data-presentation attribute. useContainerToken commits its first real

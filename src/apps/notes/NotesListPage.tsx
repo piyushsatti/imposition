@@ -23,19 +23,14 @@
 import { useState, type ReactElement } from "react";
 import { PageHost, type PageRegionRenderers } from "../../shell/PageHost";
 import { useSizeClasses } from "../../shell/useSizeClasses";
-import type { PageDeclaration } from "../../resolver";
 import { NoteCard } from "../../components/note-card";
 import { NOTES, type Note } from "./data";
 import "./notesListPage.css";
 
-export const NOTES_LIST_PAGE: PageDeclaration = {
-  page: "notes/list",
-  regions: [
-    { role: "list", priority: 1 },
-    { role: "preview", priority: 2 },
-  ],
-  twoPaneIntent: { primary: "list", secondary: "preview" },
-};
+// Declaration data lives in ./declarations.ts (CSS-free), re-exported here
+// so runtime imports of this module keep working unchanged.
+export { NOTES_LIST_PAGE } from "./declarations";
+import { NOTES_LIST_PAGE } from "./declarations";
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, {

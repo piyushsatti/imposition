@@ -14,7 +14,6 @@
 
 import type { ReactElement } from "react";
 import { PageHost, type PageRegionRenderers } from "../../../shell/PageHost";
-import type { PageDeclaration } from "../../../resolver";
 import { StatCard } from "../../../components/stat-card";
 import { TrackerCard } from "../../../components/tracker-card";
 import {
@@ -26,13 +25,10 @@ import {
 } from "../data";
 import "./board.css";
 
-export const TRACKER_BOARD_PAGE: PageDeclaration = {
-  page: "tracker/board",
-  regions: [
-    { role: "summary", priority: 1 },
-    { role: "board", priority: 2 },
-  ],
-};
+// Declaration data lives in ../declarations.ts (CSS-free), re-exported
+// here so runtime imports of this module keep working unchanged.
+export { TRACKER_BOARD_PAGE } from "../declarations";
+import { TRACKER_BOARD_PAGE } from "../declarations";
 
 function renderSummary(): ReactElement {
   const stats = summaryStats(TRACKER_ITEMS);

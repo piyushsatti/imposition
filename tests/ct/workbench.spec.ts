@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 import { VIEWPORTS } from "./support/viewports";
 import { classify } from "../../src/shell/classify";
 import { resolvePage, type PageDeclaration } from "../../src/resolver";
+import { MAIL_INBOX_DECLARATION } from "../../src/apps/mail/declarations";
+import { TRACKER_BOARD_PAGE } from "../../src/apps/tracker/declarations";
 
 // Workbench v2 (07-Showcase.md, ladder view). Structural assertions only,
 // same brief as shell.spec.ts's workbench v1 smoke: DOM attributes and
@@ -112,36 +114,22 @@ test.describe("workbench v2: ladder view (07-Showcase.md)", () => {
 
 // Workbench v3 (04-Pages-and-Resolver.md, resolver view). The two page
 // declarations below match src/workbench/ResolverView.tsx's own
-// RESOLVER_PAGES field-for-field, which as of this suite imports the real
-// MAIL_INBOX_DECLARATION (src/apps/mail/MailInboxPage.tsx) and
-// TRACKER_BOARD_PAGE (src/apps/tracker) rather than synthetic fixtures.
-// They cannot be imported here directly: this file runs on the Node side
-// of Playwright's test runner (no vite/CSS pipeline), and both source
-// modules pull in a side-effecting `import "./*.css"` at module scope, so
-// a live import throws a CSS-as-JS parse error before any test runs.
-// What stays live is the actual claim under test: the expected plan is
-// still computed here by calling classify()/resolvePage() directly, never
-// hand-copied into a table (same "import the real function, don't
+// RESOLVER_PAGES field-for-field: real imports of MAIL_INBOX_DECLARATION
+// (src/apps/mail/declarations.ts) and TRACKER_BOARD_PAGE
+// (src/apps/tracker/declarations.ts), not hand-typed fixtures. Both
+// declaration modules are CSS-free by construction (no `import "./*.css"`
+// at module scope), unlike the page component modules that re-export
+// them, so this Node-side Playwright test file (no vite/CSS pipeline) can
+// import them directly without a CSS-as-JS parse error. The expected plan
+// is still computed here by calling classify()/resolvePage() directly,
+// never hand-copied into a table (same "import the real function, don't
 // re-derive a table" rule tests/ct/pagehost.spec.ts already follows for
 // the single-page case).
 const ROOT_FONT_SIZE_PX = 16;
 
 const RESOLVER_PAGES: Record<"mail-inbox" | "tracker-board", PageDeclaration> = {
-  "mail-inbox": {
-    page: "mail/inbox",
-    regions: [
-      { role: "list", priority: 1 },
-      { role: "detail", priority: 2 },
-    ],
-    twoPaneIntent: { primary: "list", secondary: "detail" },
-  },
-  "tracker-board": {
-    page: "tracker/board",
-    regions: [
-      { role: "summary", priority: 1 },
-      { role: "board", priority: 2 },
-    ],
-  },
+  "mail-inbox": MAIL_INBOX_DECLARATION,
+  "tracker-board": TRACKER_BOARD_PAGE,
 };
 
 // Same five boundary viewports as tests/ct/support/viewports.ts, in the

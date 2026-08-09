@@ -6,3 +6,4 @@
 
 export { bucketToken, type Band } from "./bucketToken";
 export { useContainerToken } from "./useContainerToken";
+export { STANDARD_BANDS } from "./standardBands";

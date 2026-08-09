@@ -8,15 +8,14 @@
 
 import type { ReactElement } from "react";
 import { PageHost, type PageRegionRenderers } from "../../shell/PageHost";
-import type { PageDeclaration } from "../../resolver";
 import { MessageView } from "../../components/message-view";
 import { findMailMessage, messageViewPropsFor } from "./data";
 import "./mail.css";
 
-const MAIL_MESSAGE_DECLARATION: PageDeclaration = {
-  page: "mail/message",
-  regions: [{ role: "detail", priority: 1 }],
-};
+// Declaration data lives in ./declarations.ts (CSS-free), re-exported here
+// so runtime imports of this module keep working unchanged.
+export { MAIL_MESSAGE_DECLARATION } from "./declarations";
+import { MAIL_MESSAGE_DECLARATION } from "./declarations";
 
 export interface MailMessagePageProps {
   readonly messageId: string;

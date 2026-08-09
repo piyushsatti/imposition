@@ -5,7 +5,7 @@
 // presentation declaration; NoteCard.tsx is the single small renderer that
 // consumes it. No JSX lives here.
 
-import type { Band } from "../../shape";
+import { STANDARD_BANDS } from "../../shape";
 import type { NoteCardPresentation, NoteCardProps } from "./NoteCard.contract";
 
 /** Every field name a presentation may show, constrained to the contract's
@@ -68,11 +68,8 @@ export const NOTE_CARD_PRESENTATIONS: Record<NoteCardPresentation, NoteCardPrese
 };
 
 /** Band table for src/shape's `useContainerToken`: full >= 30em, stacked
- * 18em-30em, minimal < 18em, catch-all minEm 0, same thresholds as
- * InboxCard's and StatCard's ladders. Exported so a gallery/workbench mount
- * can pass the identical table NoteCard.tsx measures against. */
-export const NOTE_CARD_BANDS = [
-  { token: "full", minEm: 30 },
-  { token: "stacked", minEm: 18 },
-  { token: "minimal", minEm: 0 },
-] as const satisfies readonly Band[];
+ * 18em-30em, minimal < 18em, catch-all minEm 0. The single shared table
+ * (src/shape/standardBands.ts), re-exported under this component's own
+ * name so a gallery/workbench mount can pass the identical table
+ * NoteCard.tsx measures against. */
+export const NOTE_CARD_BANDS = STANDARD_BANDS;

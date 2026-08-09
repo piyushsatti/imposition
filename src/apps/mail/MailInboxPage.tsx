@@ -23,7 +23,6 @@
 import { useState, type ReactElement } from "react";
 import { PageHost, type PageRegionRenderers } from "../../shell/PageHost";
 import { useSizeClasses } from "../../shell/useSizeClasses";
-import type { PageDeclaration } from "../../resolver";
 import { InboxCard } from "../../components/inbox-card";
 import { MessageView } from "../../components/message-view";
 import {
@@ -35,14 +34,10 @@ import {
 } from "./data";
 import "./mail.css";
 
-export const MAIL_INBOX_DECLARATION: PageDeclaration = {
-  page: "mail/inbox",
-  regions: [
-    { role: "list", priority: 1 },
-    { role: "detail", priority: 2 },
-  ],
-  twoPaneIntent: { primary: "list", secondary: "detail" },
-};
+// Declaration data lives in ./declarations.ts (CSS-free), re-exported here
+// so runtime imports of this module keep working unchanged.
+export { MAIL_INBOX_DECLARATION } from "./declarations";
+import { MAIL_INBOX_DECLARATION } from "./declarations";
 
 export function MailInboxPage(): ReactElement {
   const { twoPaneCapable } = useSizeClasses();
