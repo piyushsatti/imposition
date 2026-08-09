@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classify } from "../../../src/shell/classify";
+import { classify, navPatternFor } from "../../../src/shell/classify";
 
 describe("classify", () => {
   it("(599,800,16) is compact width", () => {
@@ -39,5 +39,25 @@ describe("classify", () => {
 
   it("height boundary: (x,479,16) is compact", () => {
     expect(classify(700, 479, 16).heightClass).toBe("compact");
+  });
+});
+
+describe("navPatternFor (02-Allocation.md 'Navigation, decided once')", () => {
+  it("compact width is bottom-bar regardless of height", () => {
+    expect(navPatternFor("compact", "regular")).toBe("bottom-bar");
+    expect(navPatternFor("compact", "compact")).toBe("bottom-bar");
+  });
+
+  it("medium width is drawer regardless of height", () => {
+    expect(navPatternFor("medium", "regular")).toBe("drawer");
+    expect(navPatternFor("medium", "compact")).toBe("drawer");
+  });
+
+  it("expanded width with regular height is inline-row", () => {
+    expect(navPatternFor("expanded", "regular")).toBe("inline-row");
+  });
+
+  it("expanded width with compact height is vetoed to drawer", () => {
+    expect(navPatternFor("expanded", "compact")).toBe("drawer");
   });
 });

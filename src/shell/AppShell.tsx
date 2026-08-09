@@ -5,11 +5,9 @@
 // CT-testable structural surface (07-Showcase.md).
 
 import type { ReactElement } from "react";
-import type { HeightClass, WidthClass } from "./classify";
+import { navPatternFor, type NavPattern } from "./classify";
 import { useSizeClasses } from "./useSizeClasses";
 import "./shell.css";
-
-type NavPattern = "bottom-bar" | "drawer" | "inline-row";
 
 interface NavDestination {
   id: string;
@@ -20,37 +18,33 @@ interface NavDestination {
 const NAV_DESTINATIONS: readonly NavDestination[] = [
   { id: "home", label: "Home" },
   { id: "workbench", label: "Workbench" },
+  { id: "mail", label: "Mail" },
+  { id: "notes", label: "Notes" },
+  { id: "tracker-board", label: "Tracker Board" },
+  { id: "tracker-table", label: "Tracker Table" },
 ];
 
-// Navigation, decided once (02-Allocation.md "Navigation, decided once"):
-// compact = bottom bar, medium = drawer, expanded = inline row, expanded
-// vetoed by compact height = drawer. No page ever names a pattern itself.
-function navPatternFor(widthClass: WidthClass, heightClass: HeightClass): NavPattern {
-  switch (widthClass) {
-    case "compact":
-      return "bottom-bar";
-    case "medium":
-      return "drawer";
-    case "expanded":
-      return heightClass === "compact" ? "drawer" : "inline-row";
-  }
-}
+// href must match main.tsx's Root() route match exactly, not just
+// `#${dest.id}`: a nav href of "#workbench" silently failed to route
+// (review finding, 2026-08-09, regression-tested in tests/ct/shell.spec.ts
+// "clicking the Workbench nav item routes to the workbench"). This map is
+// the one place a destination id's real route lives; every id absent here
+// falls back to the plain `#${id}` guess. Keep it in sync with main.tsx's
+// Root() by hand until a shared route vocabulary is introduced (Design
+// Gate: naming that contract is a human decision, not an inline fix).
+const ROUTE_HREF: Readonly<Record<string, string>> = {
+  workbench: "#/workbench",
+  mail: "#/mail/inbox",
+  notes: "#/notes/list",
+  "tracker-board": "#/tracker/board",
+  "tracker-table": "#/tracker/table",
+};
 
 function ShellNav({ pattern }: { pattern: NavPattern }): ReactElement {
   return (
     <nav data-shell-nav data-nav-pattern={pattern} aria-label="Primary">
       {NAV_DESTINATIONS.map((dest) => (
-        // href must match main.tsx's Root() route match exactly (currently
-        // the literal string "#/workbench"), not just `#${dest.id}`: a nav
-        // href of "#workbench" silently fails to route (review finding,
-        // 2026-08-09). Keep the two in sync by hand until a shared route
-        // vocabulary is introduced (Design Gate: naming that contract is a
-        // human decision, not an inline fix).
-        <a
-          key={dest.id}
-          data-nav-item
-          href={dest.id === "workbench" ? "#/workbench" : `#${dest.id}`}
-        >
+        <a key={dest.id} data-nav-item href={ROUTE_HREF[dest.id] ?? `#${dest.id}`}>
           {dest.label}
         </a>
       ))}
