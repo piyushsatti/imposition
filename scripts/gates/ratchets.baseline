@@ -1,0 +1,28 @@
+# scripts/gates/ratchets.baseline
+# Checked-in counts for scripts/gates/check-ratchets.sh (05-Verification.md
+# ratchet language). Plain KEY=VALUE, one per line. A count may only fall or
+# hold, never rise, without a same-commit edit here recording the new,
+# deliberate baseline (see doctrine.sh's own ratchet convention).
+#
+# GOV1_ESCAPE     - GOV-1-ESCAPE markers in src/ (03-Shape.md GOV-1 policy).
+#                   Zero today: neither InboxCard nor StatCard carries an
+#                   escape (03-Shape.md, 06-Decisions.md GOV-1 row).
+# TEST_FAIL       - literal `test.fail(` call sites in tests/. One call site
+#                   today (tests/ct/prototypes/arm-b.spec.ts:95), reached
+#                   for 2 of 4 fixtures at runtime (the arm-b evidence pair
+#                   the harness conventions name), but that is 1 source
+#                   occurrence of the literal string this gate greps for.
+# AS_CAST_GALLERY - `as <Type>` casts in src/gallery/*.ts(x) code (not
+#                   comments). Zero after this phase's cleanup: mount.tsx's
+#                   GalleryMount<Token> generic replaced the former
+#                   `token as XxxPresentation` casts (mount.tsx header
+#                   comment); registry.ts's own header names the same cast
+#                   only in prose, never in code.
+# TODO_FIXME      - TODO/FIXME occurrences in src/ code files (.ts/.tsx/
+#                   .js/.jsx/.css). Five today, all cross-references to the
+#                   file notes/TODO.md, not open action markers; counted as
+#                   found per the same-commit-baseline-edit rule below.
+GOV1_ESCAPE=0
+TEST_FAIL=1
+AS_CAST_GALLERY=0
+TODO_FIXME=5
