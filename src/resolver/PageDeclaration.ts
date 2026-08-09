@@ -32,8 +32,11 @@ export interface PageRegionDeclaration {
    * no-op field even on a page with no two-pane pairing.
    *
    * Two regions may legally share a priority (a degenerate but valid
-   * declaration, PAGE-3 open): resolvePage breaks the tie by declaration
-   * order, deterministically, rather than refusing to resolve.
+   * declaration): resolvePage breaks the tie by declaration order,
+   * deterministically. PAGE-3 (decided 2026-08-09, see notes/TODO.md):
+   * this declaration-order tie-break is the semantic rule, not just a
+   * mechanical fallback, revisit at the first page with 3+ regions
+   * sharing a priority.
    */
   readonly priority: number;
 }

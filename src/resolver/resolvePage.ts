@@ -78,9 +78,10 @@ export function resolvePage(declaration: PageDeclaration, sizeClasses: SizeClass
 
   // Array.prototype.sort is stable per ES2019+ (this project targets
   // ES2022, tsconfig.json), so two regions sharing a priority keep their
-  // original declaration order rather than reordering nondeterministically
-  // (PAGE-3 is open; this is the resolver's own deterministic tie-break,
-  // not a semantic ruling on which region "should" win).
+  // original declaration order rather than reordering nondeterministically.
+  // PAGE-3 (decided 2026-08-09, see notes/TODO.md): declaration order IS
+  // the semantic tie-break for the built scope. Revisit at the first page
+  // with 3+ regions sharing a priority.
   const sorted = [...declaration.regions].sort((a, b) => a.priority - b.priority);
 
   const regions: RegionPlacement[] = sorted.map((region, order) => ({
