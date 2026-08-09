@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && stylelint \"**/*.css\"",
     "check:responsive": "bash scripts/gates/check-responsive.sh",
+    "check:gallery": "bash scripts/gates/check-gallery.sh",
     "test:unit": "vitest run",
     "test:ct": "playwright test",
     "gate": "pnpm run typecheck && pnpm run lint && bash scripts/gates/doctrine.sh && pnpm run test:unit && pnpm run test:ct"

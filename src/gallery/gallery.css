@@ -1,0 +1,40 @@
+/* src/gallery/gallery.css: layout only for the VERIFY-1 gallery page. This
+   page is a fixed review surface, not adaptive app UI, so it needs no
+   shape mechanism of its own; the cells inside it are what adapts.
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate applies to every module under src/, this one included). */
+
+body {
+  background: #f7f7f5;
+  color: #1a1a18;
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+}
+
+[data-gallery-grid] {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+[data-gallery-cell] {
+  background: #fff;
+  border: 0.0625em solid #ddd;
+  margin: 0;
+  padding: 1rem;
+}
+
+[data-gallery-label] {
+  color: #444;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+[data-gallery-item] {
+  border: 0.0625em dashed #bbb;
+  box-sizing: border-box;
+  max-width: 100%;
+}

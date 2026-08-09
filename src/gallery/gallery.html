@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Imposition component gallery (VERIFY-1)</title>
+  </head>
+  <body>
+    <!--
+      VERIFY-1 gallery: bespoke, gated entry (05-Verification.md "Gallery
+      completeness" gate). Renders every src/gallery/registry.ts entry at
+      every declared band. Never added to a build entry point (same
+      convention as src/prototypes/shape1/arm-b/gallery.html and
+      tests/ct/support/components/gallery.html): Vite's dev server serves
+      any project-relative .html file directly, and tests/ct/gallery.spec.ts
+      reaches this page the same way tests/ct/smoke.spec.ts reaches the real
+      app through index.html.
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/gallery/gallery.tsx"></script>
+  </body>
+</html>

@@ -36,6 +36,13 @@ if ! bash "$ROOT/scripts/gates/check-responsive.sh"; then
   fail=1
 fi
 
+# --- check:gallery (05-Verification gate table, VERIFY-1) ------------------
+# Delegates to the standalone gate so `pnpm check:gallery` and the aggregate
+# doctrine run enforce the identical, single-sourced check.
+if ! bash "$ROOT/scripts/gates/check-gallery.sh"; then
+  fail=1
+fi
+
 # --- No em dashes in any doc/comment ----------------------------------------
 em_dash="$(printf '\xe2\x80\x94')"
 em_dash_hits="$(find . -type f \

@@ -21,6 +21,7 @@
   --workbench-radius: 0.5rem;
   --workbench-overlay-width: 22rem;
   --workbench-handle-size: 1.125rem;
+  --workbench-stage-bg: #fbfbfa;
 }
 
 [data-workbench-root] {
@@ -35,6 +36,36 @@
 [data-workbench-root] *::before,
 [data-workbench-root] *::after {
   box-sizing: border-box;
+}
+
+/* View nav (workbench v2): switches between the allocation view (v1) and
+   the ladder view (v2), internal state only, see Workbench.tsx's header
+   comment for why this is never a hash sub-route. */
+[data-workbench-view-nav] {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: var(--workbench-gap);
+}
+
+[data-workbench-view-tab] {
+  background: var(--workbench-panel-bg);
+  border: var(--workbench-border) solid var(--workbench-border-strong);
+  border-radius: 0.3125rem;
+  color: var(--workbench-text);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.75rem;
+}
+
+[data-workbench-view-tab]:hover {
+  background: var(--workbench-accent-bg);
+  border-color: var(--workbench-accent);
+}
+
+[data-workbench-view-tab][aria-pressed="true"] {
+  background: var(--workbench-accent);
+  border-color: var(--workbench-accent);
+  color: #fff;
 }
 
 [data-workbench-controls] {
@@ -201,4 +232,82 @@
 [data-workbench-overlay-waiting] {
   color: var(--workbench-text-dim);
   font-size: 0.8125rem;
+}
+
+/* Ladder view (workbench v2, 03-Shape.md degradation ladders). */
+
+[data-ladder-controls-label] {
+  color: var(--workbench-text-dim);
+  font-size: 0.75rem;
+  margin-right: 0.5rem;
+}
+
+[data-ladder-component-picker] {
+  display: inline-flex;
+  gap: 0.375rem;
+}
+
+[data-ladder-component-option] {
+  background: var(--workbench-panel-bg);
+  border: var(--workbench-border) solid var(--workbench-border-strong);
+  border-radius: 0.3125rem;
+  color: var(--workbench-text);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  padding: 0.3125rem 0.5625rem;
+}
+
+[data-ladder-component-option]:hover {
+  background: var(--workbench-accent-bg);
+  border-color: var(--workbench-accent);
+}
+
+[data-ladder-component-option][aria-pressed="true"] {
+  background: var(--workbench-accent);
+  border-color: var(--workbench-accent);
+  color: #fff;
+}
+
+/* One stage per preset em width; wraps because the stage boxes' own
+   widths range from ~18em to 45em and will not all fit one row at every
+   workbench viewport. flex-start, not stretch: each stage's height comes
+   from its own mounted component, never from its neighbors. */
+[data-ladder-stages] {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--workbench-gap);
+}
+
+[data-ladder-stage] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+[data-ladder-stage-header] {
+  display: flex;
+  font-size: 0.75rem;
+  gap: 0.625rem;
+  justify-content: space-between;
+}
+
+[data-ladder-stage-width] {
+  color: var(--workbench-text-dim);
+}
+
+[data-ladder-stage-token] {
+  color: var(--workbench-accent);
+  font-weight: 700;
+}
+
+/* The measured box itself: definite width in em, set inline
+   (LadderView.tsx) per stage. Background/border are diagnostic chrome
+   only, never part of what useContainerToken measures (border-box sizing
+   keeps the mounted component's own border-box, not this wrapper's, the
+   thing that decides the token). */
+[data-ladder-stage-box] {
+  background: var(--workbench-stage-bg);
+  border: var(--workbench-border) dashed var(--workbench-border-strong);
+  box-sizing: content-box;
 }

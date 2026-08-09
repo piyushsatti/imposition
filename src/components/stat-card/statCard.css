@@ -1,0 +1,115 @@
+/* StatCard styles, keyed only by declared data-* attributes (data-layout,
+   data-spacing, data-stat-line, data-stat-field, data-stat-role,
+   data-trend); this stylesheet never encodes a band name (no
+   [data-presentation="stacked"] selector anywhere) and never encodes a
+   field name directly, only the small, shared vocabulary
+   StatCard.presentations.ts and StatCard.tsx already export.
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate): the token is already resolved by the time this stylesheet runs.
+
+   No font-size on [data-stat-card] itself, on purpose: it is the element
+   useContainerToken measures (StatCard.tsx passes its own ref straight
+   through), and src/shape/useContainerToken.ts buckets against the
+   measured element's own computed font-size, not the root's. Setting a
+   fixed font-size here would fix the card's ladder thresholds to that
+   value regardless of ambient context; inheriting keeps the card's em
+   bands genuinely local to wherever it is placed, same as
+   InboxCard's inboxCard.css. */
+
+[data-stat-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-stat-card][data-spacing="cozy"] {
+  gap: 0.5em;
+}
+
+[data-stat-card][data-spacing="compact"] {
+  gap: 0.25em;
+}
+
+[data-stat-line] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+/* "row" layout: a single line rendered edge to edge, the trend/delta
+   fields pinned to their own width, label/value sharing the rest. Used by
+   the full band today; any future band reusing "row" gets this treatment
+   for free. */
+[data-stat-card][data-layout="row"] {
+  align-items: center;
+  flex-direction: row;
+}
+
+[data-stat-card][data-layout="row"] [data-stat-line] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* "stacked" layout: each declared line renders as its own row, stacked
+   vertically. The number of rows comes from how many distinct `line`
+   values the declaration used, not from this stylesheet. */
+[data-stat-card][data-layout="stacked"] {
+  flex-direction: column;
+}
+
+/* "compact-row" layout: same single-row shape as "row", tighter default
+   spacing (paired with the "compact" spacing token today). Kept as its own
+   layout name rather than reusing "row" so a future band can change one
+   without disturbing the other. */
+[data-stat-card][data-layout="compact-row"] {
+  align-items: center;
+  flex-direction: row;
+}
+
+[data-stat-field][data-stat-role="label"] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-stat-field][data-stat-role="value"] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-stat-field][data-stat-role="delta"] {
+  color: #6b6b64;
+  flex: 0 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Trend glyph: color keys off the declared data-trend attribute on the
+   card root, never a second copy of the trend value on the glyph element
+   itself, so the color rule stays in one place. */
+[data-stat-field][data-stat-role="trend"] {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+[data-stat-card][data-trend="up"] [data-stat-field][data-stat-role="trend"] {
+  color: #2e7d32;
+}
+
+[data-stat-card][data-trend="down"] [data-stat-field][data-stat-role="trend"] {
+  color: #c62828;
+}
+
+[data-stat-card][data-trend="flat"] [data-stat-field][data-stat-role="trend"] {
+  color: #6b6b64;
+}
