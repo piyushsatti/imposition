@@ -1,0 +1,116 @@
+/* TrackerCard styles, keyed only by declared data-* attributes
+   (data-layout, data-spacing, data-tracker-line, data-tracker-field,
+   data-tracker-role, data-status); this stylesheet never encodes a band
+   name (no [data-presentation="stacked"] selector anywhere) and never
+   encodes a field name directly, only the small, shared vocabulary
+   TrackerCard.presentations.ts and TrackerCard.tsx already export. Adding a
+   fourth band that reuses an existing layout/spacing/role combination needs
+   no change here at all.
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate): the token is already resolved by the time this stylesheet runs.
+
+   No font-size on [data-tracker-card] itself, on purpose: it is the
+   element useContainerToken measures (TrackerCard.tsx passes its own ref
+   straight through), and src/shape/useContainerToken.ts buckets against
+   the measured element's own computed font-size, not the root's. Setting a
+   fixed font-size here would fix the card's ladder thresholds to that
+   value regardless of ambient context; inheriting keeps the card's em
+   bands genuinely local to wherever it is placed, same as InboxCard's and
+   StatCard's own stylesheets. */
+
+[data-tracker-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-tracker-card][data-spacing="cozy"] {
+  gap: 0.5em;
+}
+
+[data-tracker-card][data-spacing="compact"] {
+  gap: 0.25em;
+}
+
+[data-tracker-line] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+/* "row" layout: a single line rendered edge to edge, status/assignee/points
+   pinned to their own width, the identifier field taking the rest. Used by
+   the full band today; any future band reusing "row" gets this treatment
+   for free. */
+[data-tracker-card][data-layout="row"] {
+  align-items: center;
+  flex-direction: row;
+}
+
+[data-tracker-card][data-layout="row"] [data-tracker-line] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* "stacked" layout: each declared line renders as its own row, stacked
+   vertically. The number of rows comes from how many distinct `line`
+   values the declaration used, not from this stylesheet. */
+[data-tracker-card][data-layout="stacked"] {
+  flex-direction: column;
+}
+
+/* "compact-row" layout: same single-row shape as "row", tighter default
+   spacing (paired with the "compact" spacing token today). Kept as its own
+   layout name rather than reusing "row" so a future band can change one
+   without disturbing the other. */
+[data-tracker-card][data-layout="compact-row"] {
+  align-items: center;
+  flex-direction: row;
+}
+
+[data-tracker-field][data-tracker-role="identifier"] {
+  flex: 1 1 auto;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-tracker-field][data-tracker-role="assignee"] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-tracker-field][data-tracker-role="status"],
+[data-tracker-field][data-tracker-role="measure"] {
+  flex: 0 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Status color keys off the declared data-status attribute on the card
+   root, never a second copy of the status value on the field element
+   itself, same convention as StatCard's data-trend color rules. */
+[data-tracker-card][data-status="todo"] [data-tracker-field][data-tracker-role="status"] {
+  color: #6b6b64;
+}
+
+[data-tracker-card][data-status="in-progress"] [data-tracker-field][data-tracker-role="status"] {
+  color: #1565c0;
+  font-weight: 600;
+}
+
+[data-tracker-card][data-status="done"] [data-tracker-field][data-tracker-role="status"] {
+  color: #2e7d32;
+  font-weight: 600;
+}

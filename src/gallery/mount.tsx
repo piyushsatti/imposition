@@ -20,10 +20,25 @@ import {
   type InboxCardPresentation,
 } from "../components/inbox-card";
 import {
+  MessageView,
+  SAMPLE_MESSAGE_VIEW,
+  type MessageViewPresentation,
+} from "../components/message-view";
+import {
+  NoteCard,
+  SAMPLE_NOTE_CARD,
+  type NoteCardPresentation,
+} from "../components/note-card";
+import {
   SAMPLE_STAT_CARD,
   StatCard,
   type StatCardPresentation,
 } from "../components/stat-card";
+import {
+  SAMPLE_TRACKER_CARD,
+  TrackerCard,
+  type TrackerCardPresentation,
+} from "../components/tracker-card";
 
 export type GalleryMount = (token: string) => ReactElement;
 
@@ -44,5 +59,20 @@ export const GALLERY_MOUNTS: Readonly<Record<string, GalleryMount>> = {
     createElement(StatCard, {
       token: token as StatCardPresentation,
       ...SAMPLE_STAT_CARD,
+    }),
+  "note-card": (token) =>
+    createElement(NoteCard, {
+      token: token as NoteCardPresentation,
+      ...SAMPLE_NOTE_CARD,
+    }),
+  "message-view": (token) =>
+    createElement(MessageView, {
+      token: token as MessageViewPresentation,
+      ...SAMPLE_MESSAGE_VIEW,
+    }),
+  "tracker-card": (token) =>
+    createElement(TrackerCard, {
+      token: token as TrackerCardPresentation,
+      ...SAMPLE_TRACKER_CARD,
     }),
 };

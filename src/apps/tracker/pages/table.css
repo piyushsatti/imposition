@@ -1,0 +1,43 @@
+/* Tracker table layout (src/apps/tracker/pages/TablePage.tsx): a plain
+   semantic table, em-sized, no viewport media queries
+   (05-Verification check:responsive gate). This is the "different system"
+   half of the build task: the same TRACKER_ITEMS data rendered as dense
+   rows instead of TrackerCard instances, no new bespoke shape logic. */
+
+:root {
+  --tracker-table-border-color: #d0d0d0;
+  --tracker-table-border-width: 0.0625em;
+  --tracker-table-cell-padding: 0.5em 0.75em;
+}
+
+[data-tracker-table] {
+  border-collapse: collapse;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+[data-tracker-table] th,
+[data-tracker-table] td {
+  border-bottom: var(--tracker-table-border-width) solid var(--tracker-table-border-color);
+  padding: var(--tracker-table-cell-padding);
+  text-align: left;
+}
+
+[data-tracker-table] th {
+  color: #4a4a44;
+  font-weight: 600;
+}
+
+[data-tracker-row][data-tracker-status="todo"] [data-tracker-cell="status"] {
+  color: #6b6b64;
+}
+
+[data-tracker-row][data-tracker-status="in-progress"] [data-tracker-cell="status"] {
+  color: #1565c0;
+  font-weight: 600;
+}
+
+[data-tracker-row][data-tracker-status="done"] [data-tracker-cell="status"] {
+  color: #2e7d32;
+  font-weight: 600;
+}

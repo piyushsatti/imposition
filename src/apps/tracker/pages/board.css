@@ -1,0 +1,74 @@
+/* Tracker board layout (src/apps/tracker/pages/BoardPage.tsx). Definite
+   sizing only, same convention as pageHost.css/shell.css: every dimension
+   below is a token declared once, in em. No viewport media queries: column
+   count is fixed, adaptation to available width happens inside each
+   TrackerCard/StatCard via its own container token, never a breakpoint
+   authored here (05-Verification check:responsive gate). Every flex child
+   below gets its width from its parent (flex:1 1 0%/auto or the flex
+   default stretch on the cross axis), never from content, so containment
+   never collapses a card to 0px (03-Shape.md "Containment rule"). */
+
+:root {
+  --tracker-summary-gap: 1em;
+  --tracker-board-gap: 1em;
+  --tracker-column-gap: 0.75em;
+  --tracker-border-color: #d0d0d0;
+  --tracker-border-width: 0.0625em;
+}
+
+[data-tracker-summary] {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tracker-summary-gap);
+  width: 100%;
+}
+
+[data-tracker-summary] > * {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+[data-tracker-board] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  gap: var(--tracker-board-gap);
+  width: 100%;
+}
+
+[data-tracker-column] {
+  background: #fafaf8;
+  border: var(--tracker-border-width) solid var(--tracker-border-color);
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: var(--tracker-column-gap);
+  min-width: 0;
+  padding: 0.75em;
+}
+
+[data-tracker-column-heading] {
+  align-items: center;
+  display: flex;
+  font-size: 1em;
+  gap: 0.5em;
+  justify-content: space-between;
+  margin: 0;
+}
+
+[data-tracker-column-count] {
+  background: #e4e4e0;
+  border-radius: 1em;
+  color: #4a4a44;
+  font-size: 0.75em;
+  padding: 0.125em 0.5em;
+}
+
+[data-tracker-column-items] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-width: 0;
+}

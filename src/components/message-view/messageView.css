@@ -1,0 +1,96 @@
+/* MessageView styles, keyed only by declared data-* attributes
+   (data-layout, data-spacing, data-message-line, data-message-field,
+   data-message-role); this stylesheet never encodes a band name (no
+   [data-presentation="stacked"] selector anywhere) and never encodes a
+   field name directly, only the small, shared vocabulary
+   MessageView.presentations.ts and MessageView.tsx already export. Adding
+   a fourth band that reuses an existing layout/spacing/role combination
+   needs no change here at all.
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate): the token is already resolved by the time this stylesheet runs.
+
+   No font-size on [data-message-view] itself, on purpose, same reasoning
+   as inboxCard.css/statCard.css: it is the element useContainerToken
+   measures (MessageView.tsx passes its own ref straight through), and
+   src/shape/useContainerToken.ts buckets against the measured element's
+   own computed font-size, not the root's. Inheriting keeps the view's em
+   bands genuinely local to wherever it is placed. */
+
+[data-message-view] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.75em 1em;
+}
+
+[data-message-view][data-spacing="cozy"] {
+  gap: 0.5em;
+}
+
+[data-message-view][data-spacing="compact"] {
+  gap: 0.25em;
+}
+
+[data-message-line] {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+/* "block" layout: each declared line renders as its own row, stacked
+   vertically. The number of rows comes from how many distinct `line`
+   values the declaration used, not from this stylesheet. Used by the full
+   and stacked bands today. */
+[data-message-view][data-layout="block"] {
+  flex-direction: column;
+}
+
+/* "inline" layout: the single declared line renders as one row (minimal
+   band only), subject pinned to its own width, body truncated to a
+   single-line excerpt below. */
+[data-message-view][data-layout="inline"] {
+  align-items: baseline;
+  flex-direction: row;
+}
+
+[data-message-field][data-message-role="identifier"] {
+  font-weight: 600;
+  margin: 0;
+}
+
+[data-message-field][data-message-role="sender"],
+[data-message-field][data-message-role="recipient"],
+[data-message-field][data-message-role="timestamp"] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-message-field][data-message-role="body"] {
+  color: #1a1a18;
+  flex: 1 1 auto;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Excerpt behavior (minimal band only): the body field truncates to one
+   line instead of wrapping, matching "subject + excerpt". Keyed by the
+   declared layout token, never a band name. */
+[data-message-view][data-layout="inline"] [data-message-field][data-message-role="body"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-message-view][data-layout="inline"] [data-message-field][data-message-role="identifier"] {
+  flex: 0 0 auto;
+}

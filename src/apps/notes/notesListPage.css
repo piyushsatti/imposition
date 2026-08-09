@@ -1,0 +1,66 @@
+/* notes/list page chrome only: list column layout, selected-item
+   highlight, preview typography. No band/presentation logic lives here,
+   that is entirely NoteCard's own noteCard.css (03-Shape.md "Component
+   obligations"); no viewport-media rules anywhere (check:responsive gate),
+   rem/em only (house rule). */
+
+[data-note-list] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+[data-note-list-item] {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+[data-note-list-item][data-selected="true"] [data-note-card] {
+  border-color: #1a1a18;
+}
+
+[data-note-list-inplace-preview] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+[data-note-preview-back] {
+  align-self: flex-start;
+  background: none;
+  border: 0.0625em solid #d0d0d0;
+  border-radius: 0.25em;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.375em 0.75em;
+}
+
+[data-note-preview] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+[data-note-preview-empty] {
+  color: #6b6b64;
+}
+
+[data-note-preview-title] {
+  font-size: 1.25em;
+  margin: 0;
+}
+
+[data-note-preview-date] {
+  color: #6b6b64;
+}
+
+[data-note-preview-body] {
+  line-height: 1.5;
+  margin: 0;
+}

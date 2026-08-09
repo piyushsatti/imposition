@@ -19,7 +19,10 @@
 // up (data module vs. render module), not a departure from it.
 
 import { INBOX_CARD_BANDS } from "../components/inbox-card/InboxCard.presentations";
+import { MESSAGE_VIEW_BANDS } from "../components/message-view/MessageView.presentations";
+import { NOTE_CARD_BANDS } from "../components/note-card/NoteCard.presentations";
 import { STAT_CARD_BANDS } from "../components/stat-card/StatCard.presentations";
+import { TRACKER_CARD_BANDS } from "../components/tracker-card/TrackerCard.presentations";
 import type { Band } from "../shape";
 
 /** One component's gallery entry. `name` matches its directory under
@@ -35,6 +38,9 @@ export interface GalleryEntry {
 export const GALLERY_ENTRIES: readonly GalleryEntry[] = [
   { name: "inbox-card", bands: INBOX_CARD_BANDS },
   { name: "stat-card", bands: STAT_CARD_BANDS },
+  { name: "note-card", bands: NOTE_CARD_BANDS },
+  { name: "tracker-card", bands: TRACKER_CARD_BANDS },
+  { name: "message-view", bands: MESSAGE_VIEW_BANDS },
 ];
 
 /**

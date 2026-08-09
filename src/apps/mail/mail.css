@@ -1,0 +1,48 @@
+/* Cosmetic styling only for the mail reference app (APP-2): list markers,
+   spacing, selected-row treatment. Arrangement (which region renders, in
+   what order, at what size) comes entirely from resolvePage's plan
+   (src/shell/pageHost.css, PageHost.tsx); nothing in this file decides
+   region visibility or order, and no viewport-media rule exists anywhere
+   here (check:responsive gate). rem/em only (house rule). */
+
+[data-mail-inbox-list] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+[data-mail-inbox-list] > li {
+  min-width: 0;
+}
+
+[data-mail-inbox-item] {
+  background: none;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+[data-mail-inbox-item][data-selected="true"] [data-inbox-card] {
+  border-color: #1a1a18;
+  border-width: 0.125em;
+}
+
+[data-mail-message-detail] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  min-width: 0;
+}
+
+[data-mail-back-link] {
+  color: #1a1a18;
+}
