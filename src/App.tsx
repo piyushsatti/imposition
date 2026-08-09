@@ -1,5 +1,7 @@
+import { AppShell } from "./shell/AppShell";
+
 function App() {
-  return <div id="app" data-app-root />;
+  return <AppShell />;
 }
 
 export default App;

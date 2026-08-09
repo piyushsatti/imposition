@@ -8,14 +8,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
-SHELL_STYLESHEET="src/index.css"
 fail=0
 
+# No exemptions: the whole point of this gate is that the classifier is the
+# only allowed size input, so any @media anywhere under src/ fails it,
+# including src/index.css (review finding, 2026-08-09: a prior carve-out for
+# index.css contradicted this file's own header comment and the house rule).
 if [ -d src ]; then
-  media_hits="$(find src -type f -not -path "$SHELL_STYLESHEET" -print0 2>/dev/null \
+  media_hits="$(find src -type f -print0 2>/dev/null \
     | xargs -0 grep -nHE '@media' -- 2>/dev/null || true)"
   if [ -n "$media_hits" ]; then
-    echo "DOCTRINE FAIL (check:responsive): @media found outside $SHELL_STYLESHEET. Layout media queries are shell-only." >&2
+    echo "DOCTRINE FAIL (check:responsive): @media found in src/. Layout media queries are not allowed; the classifier is the only allowed size input." >&2
     echo "$media_hits" >&2
     fail=1
   fi
