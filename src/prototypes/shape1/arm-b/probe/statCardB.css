@@ -1,0 +1,80 @@
+/* Authoring probe (arm B): StatCardB styling. No @container, no
+   container-type anywhere: arm B decides the presentation in JS
+   (StatCardB.tsx / useStatCardToken.ts), this stylesheet only styles
+   whichever DOM shape was already chosen, selected by the plain
+   `data-presentation` attribute. Same convention as arm-b.css.
+
+   rem/em only (house rule); no viewport-media rules anywhere here on
+   purpose (check:responsive gate): arm B has no CSS-driven breakpoint to
+   author, the token is already resolved by the time this file runs. */
+
+[data-stat-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  gap: 0.25em;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-stat-row-primary],
+[data-stat-row-secondary] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+[data-stat-label] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-stat-value] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-stat-delta],
+[data-stat-trend],
+[data-stat-updated] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* full (>= 30em, injected token): single row, metadata column (delta,
+   trend, updatedAt) alongside label/value. */
+[data-stat-card][data-presentation="full"] {
+  align-items: center;
+  flex-direction: row;
+  gap: 1em;
+}
+
+[data-stat-card][data-presentation="full"] [data-stat-row-primary],
+[data-stat-card][data-presentation="full"] [data-stat-row-secondary] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-stat-card][data-presentation="full"] [data-stat-trend],
+[data-stat-card][data-presentation="full"] [data-stat-updated] {
+  flex: 0 0 auto;
+}
+
+/* trend color, all presentations */
+[data-stat-card][data-trend="up"] [data-stat-value] {
+  color: #1a7f37;
+}
+
+[data-stat-card][data-trend="down"] [data-stat-value] {
+  color: #b3261e;
+}

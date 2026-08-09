@@ -1,0 +1,113 @@
+/* SHAPE-1 arm B: ResizeObserver token injection (CRITERIA.md,
+   03-Shape.md). No @container, no container-type anywhere: arm B decides
+   the presentation in JS (InboxCardB.tsx / useContainerToken.ts), this
+   stylesheet only styles whichever DOM shape was already chosen, selected
+   by the plain `data-presentation` attribute. Same visual structure as
+   arm-a.css's bands (row-primary/row-secondary, same em spacing) so the
+   two arms are a fair mechanism-only comparison.
+
+   rem/em only (house rule); no viewport-media rules anywhere here on
+   purpose (check:responsive gate): arm B has no CSS-driven breakpoint to
+   author, the token is already resolved by the time this file runs. */
+
+[data-ib-b-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  gap: 0.25em;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-ib-b-row-primary],
+[data-ib-b-row-secondary] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+[data-ib-b-subject] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ib-b-sender],
+[data-ib-b-preview],
+[data-ib-b-status],
+[data-ib-b-timestamp] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ib-b-preview] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* full (>= 30em, injected token): single row, metadata columns (sender,
+   timestamp, status) alongside subject/preview. */
+[data-ib-b-card][data-presentation="full"] {
+  align-items: center;
+  flex-direction: row;
+  gap: 1em;
+}
+
+[data-ib-b-card][data-presentation="full"] [data-ib-b-row-primary],
+[data-ib-b-card][data-presentation="full"] [data-ib-b-row-secondary] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-ib-b-card][data-presentation="full"] [data-ib-b-status],
+[data-ib-b-card][data-presentation="full"] [data-ib-b-timestamp] {
+  flex: 0 0 auto;
+}
+
+/* C1 hazard fixtures (CRITERIA.md C1, gallery.tsx/fixtures.tsx): three
+   sizing contexts deliberately left content-sized. Arm B applies no
+   container-type anywhere, so these never carry the CSS Containment
+   collapse hazard the way arm-a.css's fixtures do; a failure here is a
+   defect in InboxCardB.tsx/useContainerToken.ts itself, not the
+   containment hazard materializing. Only [data-fixture-stage] ever gets a
+   definite width (set inline by gallery.tsx from the ?width= query
+   param); every hazard element below it never does. */
+[data-fixture-stage] {
+  box-sizing: border-box;
+}
+
+[data-fixture-stage="flex"] {
+  display: flex;
+}
+
+[data-fixture-flex-default] {
+  /* deliberately no flex-basis/width: default flex item, content-sized
+     inline size. */
+}
+
+[data-fixture-stage="grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10em, 1fr));
+}
+
+[data-fixture-grid-autofit] {
+  /* deliberately no width: default auto-fit grid item, content-sized
+     inline size. */
+}
+
+[data-fixture-stage="absolute"] {
+  position: relative;
+}
+
+[data-fixture-absolute-nowidth] {
+  /* deliberately no width: absolutely-positioned child, content-sized
+     inline size. */
+  position: absolute;
+}
