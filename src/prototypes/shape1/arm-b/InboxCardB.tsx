@@ -6,13 +6,15 @@
 // (03-Shape.md R1: read only the resolved token, never the viewport or any
 // CSS-side signal).
 //
-// Same DOM field set as arm-a/InboxCardA.tsx (subject+sender primary row,
-// preview+status+timestamp secondary row), so the two arms are a fair
-// mechanism-only comparison, but the *decision* of what's visible lives in
-// this file's plain JS switch (renderCard below), not in a stylesheet:
-// that is the whole C2 contrast
+// Same DOM field set as arm A's InboxCardA.tsx had (subject+sender primary
+// row, preview+status+timestamp secondary row), so the two arms were a
+// fair mechanism-only comparison, but the *decision* of what's visible
+// lives in this file's plain JS switch (renderCard below), not in a
+// stylesheet: that is the whole C2 contrast
 // (tests/unit/prototypes/arm-b-reachability.test.ts walks the returned
-// element tree and finds it directly; arm A's tree has nothing to find).
+// element tree and finds it directly; arm A's tree had nothing to find).
+// Arm A was removed after the SHAPE-1 decision (see ../DECISION.md and
+// commit c5e3d8e).
 //
 // Two code paths, deliberately: the `token` prop, when present,
 // short-circuits before any hook runs. Calling

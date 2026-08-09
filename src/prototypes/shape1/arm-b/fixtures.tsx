@@ -1,13 +1,14 @@
 // C1 hazard fixtures (CRITERIA.md C1): the card placed inside three sizing
-// contexts, each deliberately left content-sized. Mirrors
-// arm-a/fixtures.tsx's shape exactly (same four fixtures, same
-// data-fixture-stage vocabulary) so both arms are exercised by
-// structurally identical fixtures; only the card inside differs.
+// contexts, each deliberately left content-sized. Mirrored arm A's
+// fixtures.tsx shape exactly (same four fixtures, same
+// data-fixture-stage vocabulary) so both arms were exercised by
+// structurally identical fixtures; arm A was removed after the SHAPE-1
+// decision (see ../DECISION.md and commit c5e3d8e).
 // `PlainFixture` is the non-hazard control: a definite-sized parent,
 // direct child, the case every layout primitive is supposed to guarantee
 // by default (03-Shape.md R2). It also doubles as the target for the C3
 // resize-storm test (tests/ct/prototypes/arm-b.spec.ts), since arm B needs
-// no wrapper convention the way arm A does (spike Q2's self-query
+// no wrapper convention the way arm A did (spike Q2's self-query
 // restriction is a container-query-only concern; ResizeObserver can
 // observe the card's own root element directly).
 //

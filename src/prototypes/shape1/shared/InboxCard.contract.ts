@@ -1,11 +1,12 @@
 // Shared content contract for the SHAPE-1 InboxCard demo component
-// (CRITERIA.md "Shared demo component"). One declaration, two
-// mechanism-specific implementations: arm-a/InboxCardA.tsx (CSS container
-// queries) and arm-b/InboxCardB.tsx (ResizeObserver token injection, not
-// yet built). Every SHAPE-1 exit criterion is measured against the
-// identical field set below, per 03-Shape.md's "Presentation sets are
-// content contracts" (Table contract: ordered fields, each with a role and
-// a priority).
+// (CRITERIA.md "Shared demo component"). One declaration, originally two
+// mechanism-specific implementations: arm A's InboxCardA.tsx (CSS
+// container queries, removed after the SHAPE-1 decision, see
+// ../DECISION.md and commit c5e3d8e) and arm-b/InboxCardB.tsx
+// (ResizeObserver token injection, the surviving mechanism). Every
+// SHAPE-1 exit criterion is measured against the identical field set
+// below, per 03-Shape.md's "Presentation sets are content contracts"
+// (Table contract: ordered fields, each with a role and a priority).
 
 export type InboxCardFieldRole =
   | "identifier"
@@ -24,8 +25,9 @@ export interface InboxCardFieldSpec {
 // Field set + roles/priority, authored once (03-Shape.md "Degradation
 // ladders": "~5 lines, per instance"). This states what the fields ARE;
 // which fields survive at which ladder step is each arm's own presentation
-// logic (arm-a: CSS `@container` rules in arm-a.css, arm-b: token switch),
-// never duplicated here.
+// logic (arm A used CSS `@container` rules in arm-a.css, before its
+// removal after the SHAPE-1 decision, see ../DECISION.md and commit
+// c5e3d8e; arm b uses a token switch), never duplicated here.
 export const INBOX_CARD_FIELDS: Record<keyof InboxCardProps, InboxCardFieldSpec> = {
   subject: { role: "identifier", priority: "p1" },
   sender: { role: "sender", priority: "p1" },

@@ -3,8 +3,9 @@
    the presentation in JS (InboxCardB.tsx / useContainerToken.ts), this
    stylesheet only styles whichever DOM shape was already chosen, selected
    by the plain `data-presentation` attribute. Same visual structure as
-   arm-a.css's bands (row-primary/row-secondary, same em spacing) so the
-   two arms are a fair mechanism-only comparison.
+   arm A's bands (row-primary/row-secondary, same em spacing) were, for a
+   fair mechanism-only comparison; arm A was removed after the SHAPE-1
+   decision (see ../DECISION.md and commit c5e3d8e).
 
    rem/em only (house rule); no viewport-media rules anywhere here on
    purpose (check:responsive gate): arm B has no CSS-driven breakpoint to
@@ -74,8 +75,9 @@
 /* C1 hazard fixtures (CRITERIA.md C1, gallery.tsx/fixtures.tsx): three
    sizing contexts deliberately left content-sized. Arm B applies no
    container-type anywhere, so these never carry the CSS Containment
-   collapse hazard the way arm-a.css's fixtures do; a failure here is a
-   defect in InboxCardB.tsx/useContainerToken.ts itself, not the
+   collapse hazard that arm A's fixtures did (arm A removed after the
+   SHAPE-1 decision, see ../DECISION.md and commit c5e3d8e); a failure here
+   is a defect in InboxCardB.tsx/useContainerToken.ts itself, not the
    containment hazard materializing. Only [data-fixture-stage] ever gets a
    definite width (set inline by gallery.tsx from the ?width= query
    param); every hazard element below it never does. */

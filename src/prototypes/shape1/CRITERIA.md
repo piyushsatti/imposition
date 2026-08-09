@@ -20,7 +20,7 @@
 One content contract, two mechanism-specific implementations, identical ladder.
 
 - Contract lives at `src/prototypes/shape1/shared/InboxCard.contract.ts`: field set (subject, sender, timestamp, status, preview) with roles/priority per the Table contract in `03-Shape.md` §"Presentation sets are content contracts".
-- `src/prototypes/shape1/arm-a/InboxCard.tsx`: container-query mechanism, `container-type: inline-size` on the wrapper, presentation selected in CSS.
+- Arm A's `InboxCard.tsx` (container-query mechanism, `container-type: inline-size` on the wrapper, presentation selected in CSS) was removed after the SHAPE-1 decision; see `DECISION.md` and commit `c5e3d8e`.
 - `src/prototypes/shape1/arm-b/InboxCard.tsx`: ResizeObserver mechanism, presentation selected by an injected token prop, rAF-batched measurement (baseline implementation per spike Q5, not the naive callback).
 
 Ladder (prototype-local em bands, per `03-Shape.md` §"Degradation ladders" and §"Size token vocabulary"; not SHELL's 600/840/480px thresholds):

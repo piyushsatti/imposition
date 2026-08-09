@@ -4,17 +4,22 @@ import { test, type Page } from "@playwright/test";
 // 4, dropped as exit-blocking by SHAPE-3, no SSR for v1). Informational
 // only: no expect(...).toBe(...) gates this suite (CRITERIA.md "the test
 // always passes and writes its finding to the report/attachment"). Loads
-// each arm's `plain` fixture cold at 20em (inside the 18em-30em `stacked`
+// arm B's `plain` fixture cold at 20em (inside the 18em-30em `stacked`
 // band, CRITERIA.md's shared ladder), samples the resolved presentation on
 // every animation frame from the earliest possible moment (an init script
 // registered before navigation, so it starts sampling before React even
 // mounts) through settle, and records whether an incorrect presentation
 // was ever visible and for how many frames.
 //
-// Mounts via gallery.html, same pattern as arm-a.spec.ts/arm-b.spec.ts.
+// Mounts via gallery.html, same pattern as arm-b.spec.ts.
+//
+// This suite originally compared both SHAPE-1 arms. Arm A was removed
+// after the SHAPE-1 decision (see src/prototypes/shape1/DECISION.md,
+// INFO-4: "No flash", and commit c5e3d8e); arm B's measurement below is
+// the surviving half.
 
 const WIDTH_EM = 20; // stacked band: expected settled presentation is "stacked"
-const SAMPLE_FRAMES = 60; // ~1s at 60fps, generous margin past both arms' mount+measure path
+const SAMPLE_FRAMES = 60; // ~1s at 60fps, generous margin past arm B's mount+measure path
 
 interface Sample {
   frame: number;
@@ -32,10 +37,6 @@ async function installSampler(page: Page): Promise<void> {
     let frame = 0;
 
     function readToken(): string | null {
-      const a = document.querySelector("[data-ib-a-card]");
-      if (a) {
-        return getComputedStyle(a).getPropertyValue("--presentation").trim() || null;
-      }
       const b = document.querySelector("[data-ib-b-card]");
       if (b) {
         return b.getAttribute("data-presentation");
@@ -75,11 +76,11 @@ function summarize(
 }
 
 test.describe("INFO-4 first-paint flash (CRITERIA.md, informational, not exit-blocking)", () => {
-  test("arm A: cold load at 20em (stacked band), first-frame vs settled presentation", async ({
+  test("arm B: cold load at 20em (stacked band), first-frame vs settled presentation", async ({
     page,
   }) => {
     await installSampler(page);
-    await page.goto(`/src/prototypes/shape1/arm-a/gallery.html?fixture=plain&width=${WIDTH_EM}`);
+    await page.goto(`/src/prototypes/shape1/arm-b/gallery.html?fixture=plain&width=${WIDTH_EM}`);
     await page.locator("[data-gallery-ready]").waitFor({ state: "attached" });
     await page.waitForLoadState("networkidle");
     // Let the sampler exhaust its frame budget so "settled" reflects a
@@ -89,30 +90,12 @@ test.describe("INFO-4 first-paint flash (CRITERIA.md, informational, not exit-bl
     const samples = await collectSamples(page);
     const result = summarize(samples, "stacked");
 
-    test.info().attach("arm-a-info4.json", {
+    test.info().attach("arm-b-info4.json", {
       body: JSON.stringify({ widthEm: WIDTH_EM, samples, result }, null, 2),
       contentType: "application/json",
     });
 
     // Informational only, per CRITERIA.md: no gating assertion. The
     // attachment above is the record.
-  });
-
-  test("arm B: cold load at 20em (stacked band), first-frame vs settled presentation", async ({
-    page,
-  }) => {
-    await installSampler(page);
-    await page.goto(`/src/prototypes/shape1/arm-b/gallery.html?fixture=plain&width=${WIDTH_EM}`);
-    await page.locator("[data-gallery-ready]").waitFor({ state: "attached" });
-    await page.waitForLoadState("networkidle");
-    await page.waitForTimeout((SAMPLE_FRAMES / 60) * 1000 + 200);
-
-    const samples = await collectSamples(page);
-    const result = summarize(samples, "stacked");
-
-    test.info().attach("arm-b-info4.json", {
-      body: JSON.stringify({ widthEm: WIDTH_EM, samples, result }, null, 2),
-      contentType: "application/json",
-    });
   });
 });

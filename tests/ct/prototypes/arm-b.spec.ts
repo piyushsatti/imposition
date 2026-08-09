@@ -4,21 +4,24 @@ import { test, expect, type ConsoleMessage, type Page } from "@playwright/test";
 // of the shared demo component's spec). Mounts via
 // gallery.html/gallery.tsx (a Vite dev-server-only entry under
 // src/prototypes/shape1/arm-b/, never wired into index.html/main.tsx),
-// same pattern tests/ct/prototypes/arm-a.spec.ts uses for arm A. This is
-// arm B's own zero-width sweep, ladder-boundary proof, and resize-storm
-// stability proof; the combined, both-arm C1 file CRITERIA.md names
-// (tests/ct/prototypes/shape1/zero-width.spec.ts) is assembled once both
-// arms exist alongside each other.
+// the same pattern arm A's proof file used before arm A was removed after
+// the SHAPE-1 decision (see ../../../src/prototypes/shape1/DECISION.md and
+// commit c5e3d8e). This is arm B's own zero-width sweep, ladder-boundary
+// proof, and resize-storm stability proof; the combined, both-arm C1 file
+// CRITERIA.md names (tests/ct/prototypes/shape1/zero-width.spec.ts) is
+// assembled once both arms exist alongside each other.
 
 type FixtureName = "plain" | "flex" | "grid" | "absolute";
 
 const FIXTURES: readonly FixtureName[] = ["plain", "flex", "grid", "absolute"];
 
 // Ladder boundaries (CRITERIA.md "Shared demo component": full >= 30em,
-// stacked 18em-30em, minimal < 18em). Same table as arm-a.spec.ts's
-// WIDTH_EM, kept self-contained here rather than imported across the
-// arm-a/arm-b boundary: each arm's proof file stays independent, matching
-// CRITERIA.md's own per-arm test-file split.
+// stacked 18em-30em, minimal < 18em). Same table arm A's proof file used
+// (before its removal after the SHAPE-1 decision, see
+// ../../../src/prototypes/shape1/DECISION.md and commit c5e3d8e), kept
+// self-contained here rather than imported across the arm boundary: each
+// arm's proof file stays independent, matching CRITERIA.md's own per-arm
+// test-file split.
 const WIDTH_EM = {
   minimalLow: 10,
   belowStacked: 17.9375,

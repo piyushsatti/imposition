@@ -10,12 +10,13 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { InboxCardPresentation } from "../shared/InboxCard.contract";
 
-// Ladder em bands. Mirrors arm-a.css's `@container (min-width: 18em)` /
-// `(min-width: 30em)` rules and CRITERIA.md's shared ladder ("full >= 30em,
-// stacked 18em-30em, minimal < 18em"): both arms hand-transcribe the same
+// Ladder em bands. Mirrored arm A's arm-a.css `@container (min-width: 18em)`
+// / `(min-width: 30em)` rules and CRITERIA.md's shared ladder ("full >= 30em,
+// stacked 18em-30em, minimal < 18em"): both arms hand-transcribed the same
 // documented spec into their own mechanism's idiom (CSS custom property vs
-// JS constant). Neither file is a second authority over the other; both
-// cite CRITERIA.md.
+// JS constant). Arm A was removed after the SHAPE-1 decision (see
+// ../DECISION.md and commit c5e3d8e); this file remains the sole authority,
+// still citing CRITERIA.md.
 export const INBOX_CARD_FULL_MIN_EM = 30;
 export const INBOX_CARD_STACKED_MIN_EM = 18;
 

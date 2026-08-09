@@ -1,9 +1,10 @@
 // Test-only mount for arm B's fixtures (gallery.html). Reads `?fixture=`
 // (plain|flex|grid|absolute, default plain) and `?width=` (em, default 40)
-// from the URL and renders the matching fixture from fixtures.tsx. Mirrors
-// arm-a/gallery.tsx exactly. Never imported by src/main.tsx or App.tsx:
-// this is a standalone Vite dev-server entry, reached directly by
-// tests/ct/prototypes/arm-b.spec.ts via page.goto, the same way
+// from the URL and renders the matching fixture from fixtures.tsx. Mirrored
+// arm A's gallery.tsx exactly; arm A was removed after the SHAPE-1
+// decision (see ../DECISION.md and commit c5e3d8e). Never imported by
+// src/main.tsx or App.tsx: this is a standalone Vite dev-server entry,
+// reached directly by tests/ct/prototypes/arm-b.spec.ts via page.goto, the same way
 // tests/ct/smoke.spec.ts reaches the real app through index.html.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
