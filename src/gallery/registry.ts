@@ -25,6 +25,18 @@ import { STAT_CARD_BANDS } from "../components/stat-card/StatCard.presentations"
 import { TRACKER_CARD_BANDS } from "../components/tracker-card/TrackerCard.presentations";
 import type { Band } from "../shape";
 
+/** The literal band-token vocabulary every component's own Presentation
+ * alias (e.g. InboxCard.contract.ts's InboxCardPresentation) already
+ * resolves to, structurally: `"full" | "stacked" | "minimal"`, character
+ * for character, in all five contracts. Named here once so GalleryEntry's
+ * `bands` and mount.tsx's GalleryMount both key off the same concrete
+ * Token type end to end, instead of either falling back to Band's generic
+ * `string` default (the fallback that forced mount.tsx's former
+ * `token as XxxPresentation` casts). Not a re-declaration of the band
+ * *table* (thresholds still live per component, one entry each below);
+ * only the token union is shared. */
+export type GalleryPresentationToken = "full" | "stacked" | "minimal";
+
 /** One component's gallery entry. `name` matches its directory under
  * src/components/ exactly, character for character: that identity is the
  * gate's own matching key (scripts/gates/check-gallery.sh). `bands` is the
@@ -32,7 +44,7 @@ import type { Band } from "../shape";
  * contract, unchanged here). */
 export interface GalleryEntry {
   readonly name: string;
-  readonly bands: readonly Band[];
+  readonly bands: readonly Band<GalleryPresentationToken>[];
 }
 
 export const GALLERY_ENTRIES: readonly GalleryEntry[] = [
