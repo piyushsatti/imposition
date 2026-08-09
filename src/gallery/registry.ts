@@ -18,9 +18,11 @@
 // codebase's own contract/presentations-vs-component separation, one level
 // up (data module vs. render module), not a departure from it.
 
+import { CHART_PANEL_BANDS } from "../components/chart-panel/ChartPanel.presentations";
 import { INBOX_CARD_BANDS } from "../components/inbox-card/InboxCard.presentations";
 import { MESSAGE_VIEW_BANDS } from "../components/message-view/MessageView.presentations";
 import { NOTE_CARD_BANDS } from "../components/note-card/NoteCard.presentations";
+import { PRODUCT_CARD_BANDS } from "../components/product-card/ProductCard.presentations";
 import { STAT_CARD_BANDS } from "../components/stat-card/StatCard.presentations";
 import { TRACKER_CARD_BANDS } from "../components/tracker-card/TrackerCard.presentations";
 import type { Band } from "../shape";
@@ -53,6 +55,8 @@ export const GALLERY_ENTRIES: readonly GalleryEntry[] = [
   { name: "note-card", bands: NOTE_CARD_BANDS },
   { name: "tracker-card", bands: TRACKER_CARD_BANDS },
   { name: "message-view", bands: MESSAGE_VIEW_BANDS },
+  { name: "chart-panel", bands: CHART_PANEL_BANDS },
+  { name: "product-card", bands: PRODUCT_CARD_BANDS },
 ];
 
 /**

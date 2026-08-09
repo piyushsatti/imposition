@@ -1,0 +1,122 @@
+/* ProductCard styles, keyed only by declared data-* attributes (data-layout,
+   data-spacing, data-product-line, data-product-field, data-product-role);
+   this stylesheet never encodes a band name (no
+   [data-presentation="stacked"] selector anywhere) and never encodes a
+   field name directly, only the small, shared vocabulary
+   ProductCard.presentations.ts and ProductCard.tsx already export.
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate): the token is already resolved by the time this stylesheet runs.
+
+   No font-size on [data-product-card] itself, on purpose: it is the
+   element useContainerToken measures (ProductCard.tsx passes its own ref
+   straight through), and src/shape/useContainerToken.ts buckets against
+   the measured element's own computed font-size, not the root's. Setting
+   a fixed font-size here would fix the card's ladder thresholds to that
+   value regardless of ambient context; inheriting keeps the card's em
+   bands genuinely local to wherever it is placed, same as
+   StatCard's statCard.css. */
+
+[data-product-card] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-product-card][data-spacing="cozy"] {
+  gap: 0.5em;
+}
+
+[data-product-card][data-spacing="compact"] {
+  gap: 0.25em;
+}
+
+[data-product-line] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+/* "block" layout: image line stacked above the name+price line, above the
+   cta line, each its own row. Used by the full band. */
+[data-product-card][data-layout="block"] {
+  flex-direction: column;
+}
+
+[data-product-card][data-layout="block"] [data-product-role="image"] {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  height: 6em;
+  justify-content: center;
+}
+
+/* "compact-block" layout: same stacked shape as "block", tighter default
+   spacing (paired with the "compact" spacing token) and a smaller image
+   swatch. Used by the stacked band. Kept as its own layout name rather
+   than reusing "block" so a future band can change one without disturbing
+   the other. */
+[data-product-card][data-layout="compact-block"] {
+  flex-direction: column;
+}
+
+[data-product-card][data-layout="compact-block"] [data-product-role="image"] {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  height: 3em;
+  justify-content: center;
+}
+
+/* "row" layout: a single text line, name and price side by side, no image
+   swatch and no cta rendered at all (the minimal band's declaration never
+   places those fields). */
+[data-product-card][data-layout="row"] {
+  flex-direction: column;
+}
+
+[data-product-card][data-layout="row"] [data-product-line] {
+  align-items: baseline;
+  flex-direction: row;
+}
+
+[data-product-field][data-product-role="image"] {
+  background: #f0f0ee;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+[data-product-field][data-product-role="name"] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-product-field][data-product-role="price"] {
+  color: #2e7d32;
+  flex: 0 0 auto;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-product-field][data-product-role="cta"] {
+  background: #1a1a18;
+  border: 0;
+  border-radius: 0.25em;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.4em 0.75em;
+}

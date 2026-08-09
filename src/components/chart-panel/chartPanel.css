@@ -1,0 +1,112 @@
+/* ChartPanel styles, keyed only by declared data-* attributes
+   (data-layout, data-chart-field, data-chart-role); this stylesheet never
+   encodes a band name (no [data-presentation="stacked"] selector anywhere)
+   and never encodes a field name directly, only the small, shared
+   vocabulary ChartPanel.presentations.ts and ChartPanel.tsx already
+   export.
+
+   rem/em only (house rule); no viewport-media rules anywhere (check:responsive
+   gate): the token is already resolved by the time this stylesheet runs.
+   Bar widths are set inline as a percent of the series' own max value
+   (layout-proportional data, not a viewport conditional), never here.
+
+   No font-size on [data-chart-panel] itself, on purpose: it is the element
+   useContainerToken measures (ChartPanel.tsx passes its own ref straight
+   through), and src/shape/useContainerToken.ts buckets against the
+   measured element's own computed font-size, not the root's. Setting a
+   fixed font-size here would fix the panel's ladder thresholds to that
+   value regardless of ambient context; inheriting keeps the panel's em
+   bands genuinely local to wherever it is placed, same as
+   StatCard's statCard.css. */
+
+[data-chart-panel] {
+  background: #fff;
+  border: 0.0625em solid #d0d0d0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  overflow: hidden;
+  padding: 0.5em 0.75em;
+}
+
+[data-chart-field][data-chart-role="title"] {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "chart"/"chart-compact" layouts: one track per series entry, the fill
+   width set inline by ChartPanel.tsx as a percent of the series' own max
+   value. The number of rows comes from how many series entries the data
+   carries, not from this stylesheet. */
+[data-chart-bars] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+[data-chart-bar-row] {
+  display: flex;
+  min-width: 0;
+}
+
+[data-chart-bar-track] {
+  background: #ececec;
+  border-radius: 0.1875em;
+  flex: 1 1 auto;
+  height: 0.75em;
+  overflow: hidden;
+}
+
+[data-chart-bar-fill] {
+  background: #3a6ea5;
+  border-radius: 0.1875em;
+  height: 100%;
+}
+
+/* Legend row: one item per series entry, label plus value, shown only in
+   the full band (declaration.showLegend), never a band-name selector here,
+   only the element's presence in the DOM decides. */
+[data-chart-legend] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+}
+
+[data-chart-legend-item] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5em;
+  justify-content: space-between;
+}
+
+[data-chart-legend-label] {
+  color: #6b6b64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-chart-legend-value] {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+/* "summary" layout: title plus a single total number and its unit,
+   shown only in the minimal band (declaration.showTotal). */
+[data-chart-total-row] {
+  align-items: baseline;
+  display: flex;
+  gap: 0.375em;
+}
+
+[data-chart-field][data-chart-role="total"] {
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+[data-chart-field][data-chart-role="unit"] {
+  color: #6b6b64;
+}

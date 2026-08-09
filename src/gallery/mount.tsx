@@ -14,9 +14,11 @@
 // owns that).
 
 import { createElement, type ReactElement } from "react";
+import { ChartPanel, SAMPLE_CHART_PANEL } from "../components/chart-panel";
 import { InboxCard, SAMPLE_INBOX_CARD } from "../components/inbox-card";
 import { MessageView, SAMPLE_MESSAGE_VIEW } from "../components/message-view";
 import { NoteCard, SAMPLE_NOTE_CARD } from "../components/note-card";
+import { ProductCard, SAMPLE_PRODUCT_CARD } from "../components/product-card";
 import { SAMPLE_STAT_CARD, StatCard } from "../components/stat-card";
 import { SAMPLE_TRACKER_CARD, TrackerCard } from "../components/tracker-card";
 import type { GalleryPresentationToken } from "./registry";
@@ -46,4 +48,6 @@ export const GALLERY_MOUNTS: Readonly<Record<string, GalleryMount>> = {
   "note-card": (token) => createElement(NoteCard, { token, ...SAMPLE_NOTE_CARD }),
   "message-view": (token) => createElement(MessageView, { token, ...SAMPLE_MESSAGE_VIEW }),
   "tracker-card": (token) => createElement(TrackerCard, { token, ...SAMPLE_TRACKER_CARD }),
+  "chart-panel": (token) => createElement(ChartPanel, { token, ...SAMPLE_CHART_PANEL }),
+  "product-card": (token) => createElement(ProductCard, { token, ...SAMPLE_PRODUCT_CARD }),
 };

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>product-card gallery (CT-only, not shipped)</title>
+  </head>
+  <body>
+    <!--
+      Test-only mount page for src/components/product-card. A dedicated page
+      rather than an added branch on tests/ct/support/components/gallery.tsx,
+      so this component's CT coverage never edits a file a parallel agent
+      building a different new component might also be touching. Never added
+      to a build entry point, this file never ships. Mirrors
+      tests/ct/support/components/gallery.html.
+    -->
+    <div id="root"></div>
+    <script type="module" src="/tests/ct/support/product-card/gallery.tsx"></script>
+  </body>
+</html>
