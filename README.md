@@ -1,5 +1,8 @@
 # Imposition
 
+[![Gates](https://github.com/piyushsatti/imposition/actions/workflows/gates.yml/badge.svg)](https://github.com/piyushsatti/imposition/actions/workflows/gates.yml)
+[![Release](https://img.shields.io/github/v/release/piyushsatti/imposition)](https://github.com/piyushsatti/imposition/releases)
+
 ## Verdict
 
 - Problem: agent-driven UI development makes responsive layout an unverifiable diff surface, `@media` rules scattered across CSS cannot be reviewed or gate-checked.
@@ -80,7 +83,15 @@ pnpm dev
 
 ## Docs
 
-Design rationale, alternatives considered, and the full decision ledger live in the project wiki (`imposition.wiki`), starting at `Home.md`.
+Design rationale, alternatives considered, and the full decision ledger live in the project wiki.
+
+| Doc | Link |
+|---|---|
+| Getting started | https://github.com/piyushsatti/imposition/wiki/Getting-Started |
+| Authoring a page | https://github.com/piyushsatti/imposition/wiki/Authoring-a-Page |
+| Authoring a component | https://github.com/piyushsatti/imposition/wiki/Authoring-a-Component |
+| Architecture overview | https://github.com/piyushsatti/imposition/wiki/Overview |
+| Decisions ledger | https://github.com/piyushsatti/imposition/wiki/Decisions |
 
 ## Honest state, no roadmap promises
 
