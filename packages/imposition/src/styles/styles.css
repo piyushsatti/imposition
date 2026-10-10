@@ -1,0 +1,132 @@
+/* Imposition shell and PageHost chrome. Definite sizing in em; no viewport queries.
+   Custom properties are prefixed --imposition-* to reduce collision risk. */
+
+:root {
+  --imposition-shell-nav-rail-width: 15em;
+  --imposition-shell-nav-bar-height: 3.5em;
+  --imposition-shell-nav-item-min-width: 2.75em;
+  --imposition-shell-nav-item-min-height: 2.75em;
+  --imposition-shell-chrome-padding: 1em;
+  --imposition-shell-pane-gap: 1em;
+  --imposition-shell-border-width: 0.0625em;
+  --imposition-shell-nav-background: #f2f2f2;
+  --imposition-shell-border-color: #d0d0d0;
+  --imposition-page-host-gap: 1em;
+}
+
+[data-app-root] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+[data-app-root][data-width-class="expanded"] {
+  flex-direction: row;
+}
+
+[data-app-root][data-width-class="medium"],
+[data-app-root][data-width-class="compact"],
+[data-app-root][data-width-class="expanded"][data-height-class="compact"] {
+  flex-direction: column;
+}
+
+[data-shell-nav] {
+  align-items: stretch;
+  background: var(--imposition-shell-nav-background);
+  border-color: var(--imposition-shell-border-color);
+  border-style: solid;
+  border-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  padding-inline: max(
+    var(--imposition-shell-chrome-padding),
+    env(safe-area-inset-left, 0)
+  )
+    max(var(--imposition-shell-chrome-padding), env(safe-area-inset-right, 0));
+}
+
+[data-shell-nav][data-nav-pattern="inline-row"] {
+  border-right-width: var(--imposition-shell-border-width);
+  flex-direction: column;
+  order: 0;
+  width: var(--imposition-shell-nav-rail-width);
+}
+
+[data-shell-nav][data-nav-pattern="drawer"] {
+  border-bottom-width: var(--imposition-shell-border-width);
+  flex-direction: row;
+  min-height: var(--imposition-shell-nav-bar-height);
+  order: -1;
+  width: 100%;
+}
+
+[data-shell-nav][data-nav-pattern="bottom-bar"] {
+  border-top-width: var(--imposition-shell-border-width);
+  bottom: 0;
+  flex-direction: row;
+  min-height: var(--imposition-shell-nav-bar-height);
+  order: 1;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  position: sticky;
+  width: 100%;
+}
+
+[data-nav-item] {
+  align-items: center;
+  box-sizing: border-box;
+  color: inherit;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: var(--imposition-shell-nav-item-min-height);
+  min-width: var(--imposition-shell-nav-item-min-width);
+  padding: var(--imposition-shell-chrome-padding);
+  text-decoration: none;
+}
+
+[data-shell-main] {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--imposition-shell-pane-gap);
+  min-height: 0;
+  min-width: 0;
+  order: 0;
+  overflow: auto;
+  padding: var(--imposition-shell-chrome-padding);
+  padding-inline: max(
+    var(--imposition-shell-chrome-padding),
+    env(safe-area-inset-left, 0)
+  )
+    max(var(--imposition-shell-chrome-padding), env(safe-area-inset-right, 0));
+}
+
+[data-page-host] {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--imposition-page-host-gap);
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+[data-page-host][data-page-arrangement="two-pane"] {
+  flex-direction: row;
+}
+
+[data-page-region] {
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+}
+
+[data-page-host][data-page-arrangement="two-pane"] > [data-page-region] {
+  flex: 1 1 0%;
+}

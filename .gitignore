@@ -1,7 +1,9 @@
 node_modules/
-dist/
+# App/demo build output only — library dist is committed for git installs.
+apps/**/dist/
 dist-ssr/
 *.local
+/artifacts/
 
 # playwright
 /test-results/
@@ -20,3 +22,5 @@ yarn-error.log*
 !.vscode/extensions.json
 .idea
 .DS_Store
+apps/artifacts/
+**/test-results/

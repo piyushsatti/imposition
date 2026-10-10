@@ -19,8 +19,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
-REGISTRY="src/gallery/registry.ts"
-MOUNT="src/gallery/mount.tsx"
+REGISTRY="apps/demo/src/gallery/registry.ts"
+MOUNT="apps/demo/src/gallery/mount.tsx"
 fail=0
 
 if [ ! -f "$REGISTRY" ]; then
@@ -34,20 +34,20 @@ if [ ! -f "$MOUNT" ]; then
 fi
 
 found=0
-if [ -d src/components ]; then
-  for dir in src/components/*/; do
+if [ -d apps/demo/src/components ]; then
+  for dir in apps/demo/src/components/*/; do
     [ -d "$dir" ] || continue
     found=1
     name="$(basename "$dir")"
     if ! grep -qE "name:[[:space:]]*\"$name\"" "$REGISTRY"; then
-      echo "DOCTRINE FAIL (check:gallery): src/components/$name has no entry in $REGISTRY. Every component must appear in the gallery (VERIFY-1, gated entry, 05-Verification.md). Add a GalleryEntry with name: \"$name\"." >&2
+      echo "DOCTRINE FAIL (check:gallery): apps/demo/src/components/$name has no entry in $REGISTRY. Every component must appear in the gallery (VERIFY-1, gated entry, 05-Verification.md). Add a GalleryEntry with name: \"$name\"." >&2
       fail=1
     fi
   done
 fi
 
 if [ "$found" -eq 0 ]; then
-  echo "DOCTRINE FAIL (check:gallery): no directories found under src/components/; this gate has nothing to verify and must not report OK vacuously (VERIFY-1, hard fail, no ratchet grace period)." >&2
+  echo "DOCTRINE FAIL (check:gallery): no directories found under apps/demo/src/components/; this gate has nothing to verify and must not report OK vacuously (VERIFY-1, hard fail, no ratchet grace period)." >&2
   fail=1
 fi
 

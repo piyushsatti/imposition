@@ -12,7 +12,7 @@ fail=0
 
 # --- SUB-1: no px font-size in CSS -----------------------------------------
 # rem/em only for font sizes; px font-size is banned.
-css_hits="$(find src -type f -name '*.css' -print0 2>/dev/null \
+css_hits="$(find packages/imposition/src apps/demo/src -type f -name '*.css' -print0 2>/dev/null \
   | xargs -0 grep -nHE 'font-size[[:space:]]*:[[:space:]]*[0-9]+px' -- 2>/dev/null || true)"
 if [ -n "$css_hits" ]; then
   echo "DOCTRINE FAIL (SUB-1): px font-size in CSS. Use rem/em only." >&2
@@ -21,7 +21,7 @@ if [ -n "$css_hits" ]; then
 fi
 
 # --- SUB-1: no px font-size in inline styles (fontSize: '16px') ------------
-inline_hits="$(find src -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' \) -print0 2>/dev/null \
+inline_hits="$(find packages/imposition/src apps/demo/src -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' \) -print0 2>/dev/null \
   | xargs -0 grep -nHE "fontSize[[:space:]]*:[[:space:]]*['\"][0-9]+px" -- 2>/dev/null || true)"
 if [ -n "$inline_hits" ]; then
   echo "DOCTRINE FAIL (SUB-1): px font-size in an inline style. Use rem/em only." >&2
@@ -47,6 +47,10 @@ fi
 # Delegates to the standalone gate so `pnpm check:ratchets` and the
 # aggregate doctrine run enforce the identical, single-sourced check.
 if ! bash "$ROOT/scripts/gates/check-ratchets.sh"; then
+  fail=1
+fi
+
+if ! bash "$ROOT/scripts/gates/check-window-size.sh"; then
   fail=1
 fi
 

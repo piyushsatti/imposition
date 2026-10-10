@@ -58,16 +58,16 @@ fail=0
 
 # --- GOV1_ESCAPE: GOV-1-ESCAPE markers anywhere under src/ ------------------
 gov1_escape_count=0
-if [ -d src ]; then
-  gov1_escape_count="$(find src -type f -print0 2>/dev/null \
+if [ -d apps/demo/src ]; then
+  gov1_escape_count="$(find apps/demo/src -type f -print0 2>/dev/null \
     | xargs -0 grep -ohE 'GOV-1-ESCAPE' -- 2>/dev/null | wc -l | tr -d ' ' || true)"
   gov1_escape_count="${gov1_escape_count:-0}"
 fi
 
 # --- TEST_FAIL: literal test.fail( call sites under tests/ -----------------
 test_fail_count=0
-if [ -d tests ]; then
-  test_fail_count="$(find tests -type f -print0 2>/dev/null \
+if [ -d apps/demo/tests ]; then
+  test_fail_count="$(find apps/demo/tests -type f -print0 2>/dev/null \
     | xargs -0 grep -ohE 'test\.fail\(' -- 2>/dev/null | wc -l | tr -d ' ' || true)"
   test_fail_count="${test_fail_count:-0}"
 fi
@@ -122,8 +122,8 @@ BEGIN { in_comment = 0 }
   print out
 }'
 as_cast_gallery_count=0
-if [ -d src/gallery ]; then
-  for f in src/gallery/*.ts src/gallery/*.tsx; do
+if [ -d apps/demo/src/gallery ]; then
+  for f in apps/demo/src/gallery/*.ts apps/demo/src/gallery/*.tsx; do
     [ -f "$f" ] || continue
     hits="$(awk "$strip_comments_awk" "$f" \
       | grep -ohE '[]0-9A-Za-z_)][[:space:]]+as[[:space:]]+[A-Za-z_][A-Za-z0-9_<>.]*' 2>/dev/null | wc -l | tr -d ' ' || true)"
@@ -134,8 +134,8 @@ fi
 
 # --- TODO_FIXME: TODO/FIXME occurrences in src/ code files ------------------
 todo_fixme_count=0
-if [ -d src ]; then
-  todo_fixme_count="$(find src -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' -o -name '*.css' \) -print0 2>/dev/null \
+if [ -d apps/demo/src ]; then
+  todo_fixme_count="$(find apps/demo/src -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' -o -name '*.css' \) -print0 2>/dev/null \
     | xargs -0 grep -ohE 'TODO|FIXME' -- 2>/dev/null | wc -l | tr -d ' ' || true)"
   todo_fixme_count="${todo_fixme_count:-0}"
 fi
